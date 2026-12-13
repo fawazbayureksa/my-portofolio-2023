@@ -9,7 +9,7 @@ import Astronot3 from '../assets/astronot3.png';
 import ProjectSection from '../components/ProjectSection';
 import SkillSection from '../components/SkillSection';
 
-const primaryColor = '#3b82f6';     // Terracotta modern
+const primaryColor = '#111111';     // Monochrome ink
 // const secondaryColor = '#60a5fa';   // Soft sand
 // const thirdColor = '#1e40af';       // Warm caramel
 // const fourthColor = '#eff6ff';      // Off-white
@@ -87,8 +87,8 @@ const FAQS = [
 // --- Subcomponents ---
 const RoleBadge = ({ icon, label }) => (
     <span style={{
-        backgroundColor: 'rgba(59, 130, 246, 0.1)',
-        border: '2px solid' + primaryColor,
+        backgroundColor: 'rgba(17, 17, 17, 0.06)',
+        border: '1.5px solid ' + primaryColor,
         padding: '8px 20px',
         borderRadius: '25px',
         fontSize: '0.9rem',

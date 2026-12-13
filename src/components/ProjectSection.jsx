@@ -116,7 +116,7 @@ export default function ProjectSection({ projects, primaryColor, textColorWhite 
                                             }
                                             <div style={{ display: 'flex', gap: '12px' }}>
                                                 <i className="fas fa-code" style={{ color: primaryColor, fontSize: '1.25rem' }} title="Production Ready"></i>
-                                                <i className="fas fa-check-circle" style={{ color: '#10b981', fontSize: '1.25rem' }} title="Completed"></i>
+                                                <i className="fas fa-check-circle" style={{ color: primaryColor, fontSize: '1.25rem' }} title="Completed"></i>
                                             </div>
                                         </div>
                                     </div>
