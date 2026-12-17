@@ -199,4 +199,49 @@ export const projects = [
             { image: 'degadai_admin.png', title: 'Degadai Admin Page' }
         ]
     }
-]
+];
+
+export const nodePackages = [
+    {
+        name: 'devworklog',
+        version: 'v0.1.0',
+        description: 'Open-source, AI-agent-friendly developer worklog system and CLI for tracking daily engineering progress.',
+        installCmd: 'npm i -g devworklog',
+        tags: ['Node.js', 'CLI', 'AI Agent', 'Worklog'],
+        npmUrl: 'https://www.npmjs.com/package/devworklog',
+        repoUrl: 'https://github.com/fawazbayureksa/DevWorklog',
+    },
+];
+
+export const mediumArticles = [
+    {
+        title: 'Stop Writing Daily/Weekly Reports Manually. Let Your AI Coding Agent Do It.',
+        summary: 'How to automate daily and weekly engineering worklogs using AI coding agents and a structured Markdown CLI workflow.',
+        date: 'Dec 2026',
+        tags: ['AI Agent', 'Developer Tools', 'Productivity'],
+        url: 'https://medium.com/@fawwazbayureksa/stop-writing-daily-weekly-reports-manually-let-your-ai-coding-agent-do-it-df977e69f6db',
+    },
+    {
+        title: 'Set Up Laravel Impersonate: Support for Laravel 12',
+        summary: 'Step-by-step guide to configuring user impersonation safely in Laravel 12 and Inertia-based applications.',
+        date: 'Feb 2026',
+        tags: ['Laravel 12', 'Inertia', 'PHP'],
+        url: 'https://medium.com/@fawwazbayureksa/set-up-laravel-impersonate-support-for-laravel-12-e2e8edc90242',
+    },
+    {
+        title: 'Integrasi dan Memahami Exchange di RabbitMQ Dengan Laravel',
+        summary: 'Deep dive into RabbitMQ exchanges (direct, fanout, topic) and how to wire them cleanly with Laravel queues.',
+        date: 'Mar 2025',
+        tags: ['RabbitMQ', 'Laravel', 'Queue Exchange'],
+        url: 'https://medium.com/@fawwazbayureksa/integrasi-dan-memahami-exchange-di-rabbitmq-dengan-laravel-d00ce460e90f',
+    },
+    {
+        title: 'Integrasi RabbitMQ dengan Laravel 9/10 menggunakan Package',
+        summary: 'Practical setup guide for connecting Laravel 9/10 applications to RabbitMQ message brokers using Composer packages.',
+        date: 'Jul 2023',
+        tags: ['RabbitMQ', 'Laravel', 'PHP'],
+        url: 'https://medium.com/@fawwazbayureksa/integrasi-rabbitmq-dengan-laravel-9-10-menggunakan-package-a31e15be4eb0',
+    },
+];
+
+export const otherHighlights = [];

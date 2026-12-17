@@ -4,6 +4,7 @@ import astronotImg from '../assets/astronot.png';
 const NAV_ITEMS = [
   { label: 'Home', href: '#home' },
   { label: 'Work', href: '#work' },
+  { label: 'Showcase', href: '#showcase' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];
