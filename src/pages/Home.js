@@ -1,46 +1,40 @@
+import React, { useState } from 'react';
 import Template from '../components/Template';
-import { projects, skill } from './helpers/constant'
-import { AnimationOnScroll } from 'react-animation-on-scroll';
-import 'react-multi-carousel/lib/styles.css';
+import { projects, skill } from './helpers/constant';
 import myPict from '../assets/pict_02_26_opt.jpg';
-import Astronot1 from '../assets/astronot.png';
-import Astronot2 from '../assets/astronot2.png';
-import Astronot3 from '../assets/astronot3.png';
+import webMobileIcon from '../assets/icon/web_mobile.png';
+import backendIcon from '../assets/icon/backend.png';
+// import cloudIcon from '../assets/icon/cloud.png';
+import enterpriseIcon from '../assets/icon/enterprise.png';
 import ProjectSection from '../components/ProjectSection';
 import SkillSection from '../components/SkillSection';
 
-const primaryColor = '#111111';     // Monochrome ink
-// const secondaryColor = '#60a5fa';   // Soft sand
-// const thirdColor = '#1e40af';       // Warm caramel
-// const fourthColor = '#eff6ff';      // Off-white
-
-// const textColorDark = '#0f172a';
-const textColorWhite = '#ffffff';
-
-// --- Data Constants ---
-const ROLES = [
-    { icon: 'fas fa-code', label: 'Full Stack Developer' },
-    { icon: 'fas fa-code', label: 'Software Developer' },
-    { icon: 'fas fa-code', label: 'Mobile Developer' }
-];
-
-const STATS = [
-    { icon: 'fas fa-briefcase', label: '5+ Years Experience' },
-    { icon: 'fas fa-project-diagram', label: '8+ Professional Projects Delivered' },
-    { icon: 'fab fa-github', label: '70+ GitHub Repositories', href: 'https://github.com/fawazbayureksa/?tab=repositories' },
-    { icon: 'fas fa-building', label: 'Digital Industry' }
-];
-
-const SOCIAL_LINKS = [
-    { href: 'https://github.com/fawazbayureksa/', icon: 'fab fa-github', label: 'GitHub' },
-    { href: 'https://gitlab.com/fawazbayureksa', icon: 'fab fa-gitlab', label: 'GitLab' },
-    { href: 'https://www.linkedin.com/in/fawwaz-bayureksa-406b891a3/', icon: 'fab fa-linkedin', label: 'LinkedIn' },
-    { href: 'https://twitter.com/FawazBayureksa', icon: 'fab fa-twitter', label: 'X (Twitter)' }
+const FOCUS_PRINCIPLES = [
+  {
+    title: 'Web & Mobile Apps',
+    desc: 'Responsive interfaces in React.js, Next.js, React Native, and Swift.',
+    icon: webMobileIcon,
+  },
+  {
+    title: 'Backend & APIs',
+    desc: 'Reliable services with PHP, Laravel, Golang, PostgreSQL, and Redis.',
+    icon: backendIcon,
+  },
+  {
+    title: 'Cloud & DevOps',
+    desc: 'CI/CD pipelines, GCP, Grafana, Prometheus, and Jenkins monitoring.',
+    icon: backendIcon,
+  },
+  {
+    title: 'Enterprise Scale',
+    desc: 'Multi-tenant architecture and production systems for fintech teams.',
+    icon: enterpriseIcon,
+  },
 ];
 
 const EDUCATION_HISTORY = [
-    { period: '2015-2018', major: 'Accounting', school: 'SMK NEGERI 1 GOWA' },
-    { period: '2018-2021', major: 'Management informatics', school: 'POLITEKNIK LP3I MAKASSAR' }
+  { period: '2015 - 2018', major: 'Accounting', school: 'SMK NEGERI 1 GOWA' },
+  { period: '2018 - 2021', major: 'Informatics Management', school: 'POLITEKNIK LP3I MAKASSAR' },
 ];
 
 const EXPERIENCE_HISTORY = [
@@ -62,299 +56,392 @@ const EXPERIENCE_HISTORY = [
 ];
 
 const FAQS = [
-    {
-        question: 'Who is Fawwaz Bayureksa?',
-        answer: 'Fawwaz Bayureksa is a full stack developer from Indonesia with more than five years of experience building enterprise web and mobile applications. He wrote his first code in 2018 during his first semester of college, sparking his programming journey after taking the Algorithms and Programming (Algoritma dan Pemrograman) course. He currently works as a Full Stack Developer at PT Abadi Sejahtera Finansindo in the fintech industry.'
-    },
-    {
-        question: 'Where is Fawwaz Bayureksa based?',
-        answer: 'Fawwaz Bayureksa is based in Jakarta and Makassar, Indonesia. He is open to remote collaboration and new opportunities anywhere.'
-    },
-    {
-        question: 'What technologies does Fawwaz Bayureksa use?',
-        answer: 'He works with JavaScript, React.js, React Native, Next.js, Swift, PHP, Laravel, Golang, SQL, MySQL, PostgreSQL, Redis, RabbitMQ, Firebase, Supabase, Google Cloud Platform, and DevOps tools such as GitLab, GitHub, Jenkins, Grafana, and Prometheus.'
-    },
-    {
-        question: 'What kind of projects has Fawwaz Bayureksa built?',
-        answer: 'He has 50+ project repositories on GitHub, and his featured portfolio includes a warehouse management system, a school quality management platform, a multi-tenant customer service platform called OmniCare, a personal finance app for iOS, Android, and web, an e-commerce and auction platform, and fintech marketing and landing pages.'
-    },
-    {
-        question: 'How can I contact Fawwaz Bayureksa?',
-        answer: 'You can reach him by email at fawwazbayureksa@gmail.com, by WhatsApp at +6282394418669, or through LinkedIn, GitHub, GitLab, and X (Twitter).'
-    }
+  {
+    question: 'Who is Fawwaz Bayureksa?',
+    answer:
+      'Fawwaz Bayureksa is a full stack developer from Indonesia with more than five years of experience building enterprise web and mobile applications. He wrote his first code in 2018 during his first semester of college, sparking his programming journey after taking the Algorithms and Programming (Algoritma dan Pemrograman) course. He currently works as a Senior Full Stack Developer at PT Abadi Sejahtera Finansindo in the fintech industry.',
+  },
+  {
+    question: 'Where is Fawwaz Bayureksa based?',
+    answer:
+      'Fawwaz Bayureksa is based in Jakarta and Makassar, Indonesia. He is open to remote collaboration and new opportunities anywhere.',
+  },
+  {
+    question: 'What technologies does Fawwaz Bayureksa use?',
+    answer:
+      'He works with JavaScript, React.js, React Native, Next.js, Swift, PHP, Laravel, Golang, SQL, MySQL, PostgreSQL, Redis, RabbitMQ, Firebase, Supabase, Google Cloud Platform, and DevOps tools such as GitLab, GitHub, Jenkins, Grafana, and Prometheus.',
+  },
+  {
+    question: 'What kind of projects has Fawwaz Bayureksa built?',
+    answer:
+      'He has 70+ project repositories on GitHub, and his featured portfolio includes a warehouse management system, a school quality management platform, a multi-tenant customer service platform called OmniCare, a personal finance app for iOS, Android, and web, an e-commerce and auction platform, and fintech marketing and landing pages.',
+  },
+  {
+    question: 'How can I contact Fawwaz Bayureksa?',
+    answer:
+      'You can reach him by email at fawwazbayureksa@gmail.com, by WhatsApp at +6282394418669, or through LinkedIn, GitHub, GitLab, and X (Twitter).',
+  },
 ];
 
-// --- Subcomponents ---
-const RoleBadge = ({ icon, label }) => (
-    <span style={{
-        backgroundColor: 'rgba(17, 17, 17, 0.06)',
-        border: '1.5px solid ' + primaryColor,
-        padding: '8px 20px',
-        borderRadius: '25px',
-        fontSize: '0.9rem',
-        fontWeight: 'bold',
-        color: primaryColor,
-        display: 'inline-block',
-        animation: 'pulse 2s infinite'
-    }}>
-        <i className={`${icon} mr-2`}></i>
-        {label}
-    </span>
-);
-
-const StatCard = ({ icon, label, href }) => {
-    const content = (
-        <div style={{
-            backgroundColor: textColorWhite,
-            padding: '10px 15px',
-            borderRadius: '10px',
-            border: '1px solid ' + primaryColor,
-        }}>
-            <i className={icon} style={{ color: primaryColor, marginRight: '8px' }}></i>
-            <span style={{ fontSize: '0.95rem', color: 'inherit' }}>{label}</span>
-        </div>
-    );
-
-    if (href) {
-        return (
-            <a href={href} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none', color: 'inherit' }}>
-                {content}
-            </a>
-        );
-    }
-
-    return content;
-};
-
-const TimelineCard = ({ period, title, subtitle, icon }) => (
-    <div className='card-education mb-3'>
-        <div className='d-flex align-items-center'>
-            <div className='col-4'>
-                <i className={`${icon} icon-school`}></i>
-            </div>
-            <div className='col-8'>
-                <p>{period}</p>
-                <small>{title}</small>
-                <p>{subtitle}</p>
-            </div>
-        </div>
-    </div>
+const FocusShape = ({ icon }) => (
+  <img
+    src={icon}
+    alt=""
+    aria-hidden="true"
+    width="62"
+    height="62"
+    loading="lazy"
+    decoding="async"
+    style={{ flexShrink: 0, objectFit: 'contain' }}
+  />
 );
 
 const Home = () => {
-    // const responsive = {
-    //     superLargeDesktop: { breakpoint: { max: 4000, min: 3000 }, items: 8 },
-    //     desktop: { breakpoint: { max: 3000, min: 1024 }, items: 6 },
-    //     tablet: { breakpoint: { max: 1024, min: 464 }, items: 3 },
-    //     mobile: { breakpoint: { max: 464, min: 0 }, items: 1 }
-    // };
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+  const [formStatus, setFormStatus] = useState('');
 
-    const responsiveProjects = {
-        superLargeDesktop: { breakpoint: { max: 4000, min: 3000 }, items: 2 },
-        desktop: { breakpoint: { max: 3000, min: 1024 }, items: 1 },
-        tablet: { breakpoint: { max: 1024, min: 464 }, items: 1 },
-        mobile: { breakpoint: { max: 464, min: 0 }, items: 1 }
-    };
+  const handleFormSubmit = (event) => {
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
 
-    return (
-        <Template>
-            <section className="section-one ml-3" id='home'>
-                <div className='text-section-one' style={{ animation: 'fadeInUp 1s ease-out', animationFillMode: 'both' }}>
-                    <div style={{ marginBottom: '10px' }}>
-                        <div className='d-flex' style={{ gap: '10px', flexWrap: 'wrap' }}>
-                            {ROLES.map((role, idx) => <RoleBadge key={idx} icon={role.icon} label={role.label} />)}
-                        </div>
-                    </div>
-                    
-                    <h1 className='text-h1-bold' style={{ marginTop: '20px' }}>
-                        Hello! I'm{' '}
-                        <span style={{
-                            display: 'block',
-                            background: primaryColor,
-                            WebkitBackgroundClip: 'text',
-                            WebkitTextFillColor: 'transparent',
-                            backgroundClip: 'text',
-                            fontSize: '3.5rem',
-                            marginBottom: '15px'
-                        }}>Fawwaz Bayureksa</span>
-                    </h1>
-                    
-                    <p className='text-h3' style={{ marginBottom: '20px' }}>
-                        Building <strong style={{ color: primaryColor, fontWeight: 'bold' }}>enterprise-level</strong> web & mobile applications
-                    </p>
-                    
-                    <div style={{ display: 'flex', gap: '15px', marginBottom: '25px', flexWrap: 'wrap',fontWeight: 'bold' }}>
-                        {STATS.map((stat, idx) => <StatCard key={idx} icon={stat.icon} label={stat.label} href={stat.href} />)}
-                    </div>
+    if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      event.preventDefault();
+      setFormStatus('Please enter a valid email address.');
+      return;
+    }
 
-                    <p style={{ fontSize: '1.05rem', marginBottom: '25px', color: '#333', maxWidth: '600px', lineHeight: '1.6',fontWeight: 'bold' }}>
-                        Specialized in <strong style={{ color: primaryColor }}> Javascript, PHP, React.js, React Native, Laravel, Golang</strong>
-                    </p>
+    if (trimmedMessage.length < 5) {
+      event.preventDefault();
+      setFormStatus('Please enter a short message (at least 5 characters).');
+      return;
+    }
 
-                    <div className='d-flex align-items-center py-3'>
-                        <a target="_blank" rel="noopener noreferrer" href='https://www.cake.me/pdf/s--LNBPb6lnn_yDud59N3Yq6w--/B0VyzJ.pdf' 
-                            className='button mr-3' 
-                            aria-label="Download Fawwaz Bayureksa's CV (PDF)"
-                            style={{ padding: '12px 30px', fontSize: '1rem', fontWeight: 'bold', display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
-                            <i className="fas fa-download" aria-hidden="true"></i>
-                            Download CV
-                        </a>
-                        {SOCIAL_LINKS.map((link, idx) => (
-                            <a key={idx} className='link' target="_blank" rel="me noopener noreferrer" href={link.href} aria-label={`Fawwaz Bayureksa on ${link.label}`}>
-                                <i className={`${link.icon} icon`} aria-hidden="true"></i>
-                            </a>
-                        ))}
-                    </div>
+    setFormStatus('Opening submission confirmation in a new tab.');
+  };
+
+  return (
+    <Template>
+      <section className="hero-section" id="home">
+        <div className="retro-container hero-grid">
+          <div>
+            <p className="hero-role-line">
+              Full Stack Developer | Jakarta &amp; Makassar
+            </p>
+
+            <h1 className="hero-title">Fawwaz Bayureksa</h1>
+
+            <p className="hero-intro">
+              I build enterprise web and mobile applications with React.js, React Native,
+              Laravel, and Golang for teams in fintech and operations.
+            </p>
+
+            <div className="hero-actions">
+              <a href="#contact" className="retro-btn retro-btn--primary">
+                Get in Touch
+              </a>
+
+              <a
+                href="https://www.cake.me/pdf/s--LNBPb6lnn_yDud59N3Yq6w--/B0VyzJ.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="retro-btn retro-btn--ghost"
+              >
+                Download CV
+              </a>
+            </div>
+
+            <div className="hero-meta-row">
+              <span className="meta-pill">5+ Years Experience</span>
+              <span className="meta-pill">8+ Projects Delivered</span>
+              <a
+                href="https://github.com/fawazbayureksa/?tab=repositories"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="meta-pill"
+              >
+                70+ GitHub Repos
+              </a>
+            </div>
+          </div>
+
+          <aside className="specimen-card" aria-label="Developer profile card">
+            <div className="specimen-header">
+              <span>EDITION 2026</span>
+              <span>FINTECH &amp; ENTERPRISE</span>
+            </div>
+
+            <div className="specimen-canvas">
+              <svg
+                className="specimen-sunburst"
+                viewBox="0 0 260 260"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="130"
+                  cy="130"
+                  r="116"
+                  stroke="#231B15"
+                  strokeWidth="2"
+                  strokeDasharray="6 6"
+                />
+                <circle
+                  cx="130"
+                  cy="130"
+                  r="94"
+                  stroke="#B83A2D"
+                  strokeWidth="2.5"
+                />
+                <circle
+                  cx="130"
+                  cy="130"
+                  r="72"
+                  stroke="#4E6851"
+                  strokeWidth="2"
+                />
+              </svg>
+
+              <div className="specimen-photo-wrap">
+                <img
+                  src={myPict}
+                  alt="Fawwaz Bayureksa, full stack developer based in Jakarta and Makassar, Indonesia"
+                  className="specimen-photo"
+                  width="210"
+                  height="250"
+                  fetchPriority="high"
+                  decoding="async"
+                />
+              </div>
+            </div>
+
+            <div className="specimen-strip">
+              <span className="specimen-chip specimen-chip--red">REACT / NEXT</span>
+              <span className="specimen-chip specimen-chip--green">LARAVEL / GO</span>
+              <span className="specimen-chip specimen-chip--parchment">MOBILE</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section className="focus-ribbon" aria-label="Core engineering focus">
+        <div className="retro-container focus-grid">
+          {FOCUS_PRINCIPLES.map((item) => (
+            <div className="focus-item" key={item.title}>
+              <FocusShape icon={item.icon} />
+              <div>
+                <h2 className="focus-title">{item.title}</h2>
+                <p className="focus-desc">{item.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <ProjectSection projects={projects} />
+
+      <section className="retro-section" id="about">
+        <div className="retro-container">
+          <span className="section-eyebrow">Background</span>
+          <h2 className="section-heading">About, Experience &amp; Stack</h2>
+          <p className="section-lead" style={{ marginBottom: '2rem' }}>
+            I hold an Associate&apos;s degree in Informatics Management and currently work
+            as a Senior Full Stack Developer in the fintech industry.
+          </p>
+
+          <div className="about-grid">
+            <div className="retro-panel">
+              <h3 className="font-display" style={{ margin: '0 0 0.75rem 0', fontSize: '1.5rem' }}>
+                Professional Experience
+              </h3>
+              <div className="timeline-list">
+                {EXPERIENCE_HISTORY.map((exp) => (
+                  <div className="timeline-item" key={`${exp.period}-${exp.role}`}>
+                    <p className="timeline-period">{exp.period}</p>
+                    <h4 className="timeline-role">{exp.role}</h4>
+                    <p className="timeline-org">{exp.company}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="retro-panel retro-panel--green">
+              <h3
+                className="font-display"
+                style={{ margin: '0 0 0.75rem 0', fontSize: '1.5rem', color: 'var(--accent-green-ink)' }}
+              >
+                Education &amp; Bio
+              </h3>
+              <p style={{ margin: '0 0 1.25rem 0', fontSize: '0.96rem' }}>
+                Based in Jakarta &amp; Makassar, Indonesia. I wrote my first code in 2018
+                and have since delivered production web and mobile software across logistics,
+                education, customer support, e-commerce, and fintech.
+              </p>
+
+              <div className="timeline-list">
+                {EDUCATION_HISTORY.map((edu) => (
+                  <div className="timeline-item" key={edu.period}>
+                    <p className="timeline-period">{edu.period}</p>
+                    <h4 className="timeline-role">{edu.major}</h4>
+                    <p className="timeline-org">{edu.school}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <SkillSection skills={skill} />
+
+          <div id="faq" style={{ marginTop: '3.25rem' }}>
+            <span className="section-eyebrow">Questions &amp; Answers</span>
+            <h3
+              className="font-display"
+              style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', margin: '0 0 0.5rem 0' }}
+            >
+              Frequently Asked Questions
+            </h3>
+
+            <div className="faq-list">
+              {FAQS.map((faq) => (
+                <details className="faq-item" key={faq.question}>
+                  <summary className="faq-summary">
+                    <span>{faq.question}</span>
+                    <span className="font-mono" aria-hidden="true">+</span>
+                  </summary>
+                  <p className="faq-answer">{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="retro-section" id="contact">
+        <div className="retro-container">
+          <div className="contact-banner">
+            <svg
+              className="contact-circle-accent"
+              viewBox="0 0 240 240"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle
+                cx="120"
+                cy="120"
+                r="105"
+                stroke="#F4EBD9"
+                strokeWidth="3"
+                strokeDasharray="10 10"
+              />
+              <circle
+                cx="120"
+                cy="120"
+                r="70"
+                stroke="#DCC9A9"
+                strokeWidth="2.5"
+                strokeDasharray="6 8"
+              />
+            </svg>
+
+            <div className="contact-grid">
+              <div>
+                <span
+                  className="section-eyebrow"
+                  style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--ink)' }}
+                >
+                  Open for Collaboration
+                </span>
+                <h2 className="contact-heading">Discuss your next web or mobile project.</h2>
+                <p className="contact-copy">
+                  Available for full stack consulting, enterprise web and mobile builds,
+                  and remote engineering opportunities.
+                </p>
+
+                <div className="contact-direct-list">
+                  <a
+                    href="mailto:fawwazbayureksa@gmail.com"
+                    className="contact-direct-link"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="2.2" />
+                      <path d="M4 7L12 13L20 7" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+                    </svg>
+                    fawwazbayureksa@gmail.com
+                  </a>
+
+                  <a
+                    href="https://wa.me/6282394418669"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="contact-direct-link"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path
+                        d="M5 4H9L11 9L8.5 10.5C9.6 12.8 11.2 14.4 13.5 15.5L15 13L20 15V19C20 20.1 19.1 21 18 21C10.8 21 3 13.2 3 6C3 4.9 3.9 4 5 4Z"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    +6282394418669 (WhatsApp)
+                  </a>
                 </div>
-                
-                <div className='bg-section-one' style={{ animation: 'fadeInRight 1.2s ease-out', animationFillMode: 'both', animationDelay: '0.3s' }}>
-                    <img className='ml-0' src={Astronot1} alt='' aria-hidden='true' />
-                </div>
-            </section>
+              </div>
 
-            <section className='section-two ml-3' id='about'>
-                <hr className='line' />
-                <h2 className='text-h3-bold text-center'>About Me</h2>
-                <div className='d-flex align-items-center' id='content-section-two'>
-                    <div className='col-md-6'>
-                        <div className='text-center'>
-                            <img src={myPict} className='my-pict' alt='Fawwaz Bayureksa, full stack developer based in Makassar and Jakarta, Indonesia' loading='lazy' decoding='async' />
-                        </div>
-                    </div>
-                    <div className='col-md-6 mt-5'>
-                        <h3 className='text-h3-bold'>Who am i?</h3>
-                        <p className='text-justify text-about'>
-                            I'm a passionate Software Developer create web and mobile applications. I hold an Associate's degree in Informatics Management and currently leverage my skills in the fast-paced Fintech industry. While I'm based in <span style={{ color: primaryColor }}>Jakarta & Makassar, Indonesia</span>, I'm a quick learner, highly adaptable, and excited by the prospect of new challenges anywhere.
-                        </p>
-                    </div>
-                </div>
-            </section>
+              <div className="contact-form-card">
+                <form
+                  action="https://docs.google.com/forms/u/0/d/e/1FAIpQLSfepvjX1lcQbWGmnqlSVKcW3tTU4YlCilNGmrKHZDO2TC3ukw/formResponse"
+                  target="_blank"
+                  method="post"
+                  onSubmit={handleFormSubmit}
+                  noValidate
+                >
+                  <div className="form-group">
+                    <label htmlFor="contact-email" className="form-label">
+                      Your Email
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      name="entry.178149943"
+                      className="form-input"
+                      placeholder="you@example.com"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      required
+                    />
+                  </div>
 
-            <section className='section-three ml-3' id='education'>
-                <AnimationOnScroll animateIn="animate__fadeInLeftBig" duration={2}>
-                    <hr className='line' />
-                    <h2 className='text-h3-bold text-center'>My Education</h2>
-                    
-                    <div className='d-flex align-items-center' id='content-section-three-desktop'>
-                        <div className='col-md-7 col-xs-12 col-sm-12'>
-                            {EDUCATION_HISTORY.map((edu, idx) => (
-                                <TimelineCard key={idx} period={edu.period} title={edu.major} subtitle={edu.school} icon="fa fa-school" />
-                            ))}
-                        </div>
-                        <div className='col-md-5 col-xs-12 col-sm-12 bg-section-two' id='section-astronot-3'>
-                            <img className='ml-0' src={Astronot3} alt='' aria-hidden='true' loading='lazy' />
-                        </div>
-                    </div>
+                  <div className="form-group">
+                    <label htmlFor="contact-message" className="form-label">
+                      Message
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      name="entry.315198414"
+                      className="form-input form-textarea"
+                      placeholder="Tell me about your project or role..."
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      required
+                    />
+                  </div>
 
-                    <div className='d-flex flex-column' id='content-section-three-mobile'>
-                        <div className='bg-section-three' id='section-astronot-3'>
-                            <img className='ml-0' src={Astronot3} alt='' aria-hidden='true' loading='lazy' />
-                        </div>
-                        <div>
-                            {[...EDUCATION_HISTORY].reverse().map((edu, idx) => (
-                                <TimelineCard key={idx} period={edu.period} title={edu.major} subtitle={edu.school} icon="fa fa-school" />
-                            ))}
-                        </div>
-                    </div>
-                </AnimationOnScroll>
-            </section>
+                  <button type="submit" name="submit" className="retro-btn retro-btn--primary">
+                    Send Message
+                  </button>
 
-            <section className='section-three ml-3' id='experience'>
-                <AnimationOnScroll animateIn="animate__fadeInLeftBig" duration={2}>
-                    <hr className='line' />
-                    <h2 className='text-h3-bold text-center'>Professional Experience</h2>
-                    
-                    <div className='d-flex align-items-center' id='content-section-three-desktop'>
-                        <div className='col-md-7'>
-                            {EXPERIENCE_HISTORY.map((exp, idx) => (
-                                <TimelineCard key={idx} period={exp.period} title={exp.role} subtitle={exp.company} icon="fa fa-building" />
-                            ))}
-                        </div>
-                        <div className='col-md-5 bg-section-one'>
-                            <img className='ml-0' src={Astronot2} alt='' aria-hidden='true' loading='lazy' />
-                        </div>
-                    </div>
-
-                    <div className='d-flex flex-column' id='content-section-three-mobile'>
-                        <div className='bg-section-three' id='section-astronot-3'>
-                            <img className='ml-0' src={Astronot2} alt='' aria-hidden='true' loading='lazy' />
-                        </div>
-                        <div>
-                            {EXPERIENCE_HISTORY.map((exp, idx) => (
-                                <TimelineCard key={idx} period={exp.period} title={exp.role} subtitle={exp.company} icon="fa fa-building" />
-                            ))}
-                        </div>
-                    </div>
-                </AnimationOnScroll>
-            </section>
-
-            <ProjectSection projects={projects} primaryColor={primaryColor} textColorWhite={textColorWhite} responsiveProjects={responsiveProjects} />
-
-            <SkillSection skills={skill} primaryColor={primaryColor} />
-
-            <section className='section-three ml-3' id='faq'>
-                <AnimationOnScroll animateIn="animate__fadeInUp" duration={1.5}>
-                    <hr className='line' />
-                    <h2 className='text-h3-bold text-center'>Frequently Asked Questions</h2>
-                    <div className='row justify-content-center mt-4'>
-                        <div className='col-lg-9'>
-                            {FAQS.map((faq, idx) => (
-                                <details key={idx} className='mb-3' style={{
-                                    backgroundColor: '#ffffff',
-                                    borderRadius: '12px',
-                                    padding: '18px 22px',
-                                    border: '1px solid rgba(0,0,0,0.06)',
-                                    boxShadow: '0 4px 16px rgba(0,0,0,0.04)'
-                                }}>
-                                    <summary style={{ cursor: 'pointer', fontWeight: 'bold', color: '#1f2937' }}>
-                                        {faq.question}
-                                    </summary>
-                                    <p style={{ margin: '12px 0 0 0', color: '#333333', lineHeight: '1.7' ,fontWeight: '600'}}>{faq.answer}</p>
-                                </details>
-                            ))}
-                        </div>
-                    </div>
-                </AnimationOnScroll>
-            </section>
-
-            <section className='ml-3' id='contact' style={{ padding: '80px 0', marginBottom: '40px' }}>
-                <h2 className='text-h3-bold text-center mb-3'>Get In Touch</h2>
-                <div className='row justify-content-around'>
-                    <div className='col-md-6'>
-                        <div className='d-flex mt-3'>
-                            <i className="far fa-envelope mr-1" aria-hidden="true"></i>
-                            <a className='cursor-pointer text-decoration-none text-dark' target='_blank' rel="noopener noreferrer" href="mailto:fawwazbayureksa@gmail.com">
-                                <p className='font-weight-bold mb-0'>fawwazbayureksa@gmail.com</p>
-                            </a>
-                        </div>
-                        <div className='d-flex mt-3'>
-                            <i className="fas fa-phone-alt mr-1" aria-hidden="true"></i>
-                            <a className='cursor-pointer text-decoration-none text-dark' target='_blank' rel="noopener noreferrer" href="https://wa.me/+6282394418669"> 
-                                <p className='font-weight-bold mb-0'>+6282394418669</p>
-                            </a>
-                        </div>
-                        <div className='d-flex mt-3'>
-                            <i className="fas fa-map-marker-alt mr-1" aria-hidden="true"></i>
-                            <p className='font-weight-bold mb-0'>Makassar | Jakarta, Indonesia</p>
-                        </div>
-                    </div>
-                    <div className='col-md-6'>
-                        <form action="https://docs.google.com/forms/u/0/d/e/1FAIpQLSfepvjX1lcQbWGmnqlSVKcW3tTU4YlCilNGmrKHZDO2TC3ukw/formResponse" target="_blank" method="post">
-                            <div>
-                                <input type="email" className="form-control mt-3" placeholder="Your E-mail" aria-label="Your email address" name="entry.178149943" required />
-                            </div>
-                            <div>
-                                <textarea className="form-control mt-3" placeholder="Message" aria-label="Your message" name="entry.315198414" required></textarea>
-                            </div>
-                            <div className="mt-3">
-                                <button type="submit" name="submit" className="button mt-2" aria-label="Send message">Send Message</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </section>
-        </Template>
-    );
+                  <div className="form-status" role="status" aria-live="polite">
+                    {formStatus}
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </Template>
+  );
 };
 
 export default Home;
