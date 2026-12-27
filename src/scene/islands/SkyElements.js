@@ -423,16 +423,20 @@ export function createSkyElements() {
 
   const cloudDay = new THREE.Color('#ffffff');
   const cloudNight = new THREE.Color('#6d7aa8');
+  const cloudTwilight = new THREE.Color('#ffc9a8');
 
   return {
     group,
-    setNight(night) {
-      stars.visible = night;
+    setPhase(phase) {
+      const night = phase === 'night';
+      const twilight = phase === 'sunrise' || phase === 'sunset';
+      stars.visible = night || twilight;
+      starMat.opacity = night ? 0.9 : 0.35;
       moon.visible = night;
       clouds.forEach((c) => {
-        c.mesh.material.color.copy(night ? cloudNight : cloudDay);
-        c.mesh.material.emissive.set(night ? '#1b2548' : '#cfeafa');
-        c.mesh.material.emissiveIntensity = night ? 0.25 : 0.15;
+        c.mesh.material.color.copy(night ? cloudNight : twilight ? cloudTwilight : cloudDay);
+        c.mesh.material.emissive.set(night ? '#1b2548' : twilight ? '#ff9a6b' : '#cfeafa');
+        c.mesh.material.emissiveIntensity = night ? 0.25 : twilight ? 0.3 : 0.15;
       });
       particles.points.material.color.set(night ? '#fde047' : '#fef9c3');
       particles.points.material.size = night ? 0.2 : 0.13;

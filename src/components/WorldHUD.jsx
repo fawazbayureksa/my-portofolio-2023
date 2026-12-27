@@ -34,18 +34,19 @@ export default function WorldHUD({
   onToggleTheme,
   isReady,
 }) {
-  const isNight = theme === 'night';
-  const themeLabel = isNight ? 'Switch to day mode' : 'Switch to night mode';
+  const PHASES = ['sunrise', 'day', 'sunset', 'night'];
+  const ICONS = { sunrise: 'fa-cloud-sun', day: 'fa-sun', sunset: 'fa-cloud-moon', night: 'fa-moon' };
+  const nextPhase = PHASES[(PHASES.indexOf(theme) + 1) % PHASES.length];
+  const themeLabel = `Time of day: ${theme}. Switch to ${nextPhase}`;
   const themeButton = (
     <button
       type="button"
       className="wui-btn wui-btn-icon"
       onClick={onToggleTheme}
-      aria-pressed={isNight}
       aria-label={themeLabel}
       title={themeLabel}
     >
-      <i className={`fas ${isNight ? 'fa-sun' : 'fa-moon'}`} aria-hidden="true" />
+      <i className={`fas ${ICONS[theme] || 'fa-sun'}`} aria-hidden="true" />
     </button>
   );
   const activeIndex = selectedLocation
@@ -154,7 +155,7 @@ export default function WorldHUD({
           >
             Overview
           </button>
-          {themeButton}
+          {/* {themeButton} */}
           <button
             type="button"
             className="wui-btn wui-btn-icon"

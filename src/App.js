@@ -11,10 +11,15 @@ function getInitialReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-// Day runs 06:00 to 17:59 in the visitor's local time; night covers the rest.
+const PHASE_ORDER = ['sunrise', 'day', 'sunset', 'night'];
+
+// Local time: sunrise 05:00-06:59, day 07:00-16:59, sunset 17:00-18:59, night 19:00-04:59.
 function getTimeTheme() {
   const hour = new Date().getHours();
-  return hour >= 6 && hour < 18 ? 'day' : 'night';
+  if (hour >= 5 && hour < 7) return 'sunrise';
+  if (hour >= 7 && hour < 17) return 'day';
+  if (hour >= 17 && hour < 19) return 'sunset';
+  return 'night';
 }
 
 function App() {
@@ -22,7 +27,7 @@ function App() {
   const [themeOverride, setThemeOverride] = useState(null);
   const theme = themeOverride ?? autoTheme;
   const handleToggleTheme = useCallback(() => {
-    setThemeOverride(theme === 'night' ? 'day' : 'night');
+    setThemeOverride(PHASE_ORDER[(PHASE_ORDER.indexOf(theme) + 1) % PHASE_ORDER.length]);
   }, [theme]);
 
   const [selectedLocation, setSelectedLocation] = useState(null);
@@ -66,7 +71,7 @@ function App() {
   return (
     <div
       className="wui-root position-relative w-100 vh-100 overflow-hidden"
-      data-theme={theme}
+      data-theme={theme === 'night' ? 'night' : 'day'}
     >
       <main className="position-relative w-100 h-100" aria-label="Interactive 3D portfolio world">
         <WorldCanvas

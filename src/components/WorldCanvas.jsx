@@ -92,7 +92,8 @@ export default function WorldCanvas({
     applyThemeRef.current = (t) => {
       const night = t === 'night';
       env.setTheme(t);
-      sky.setNight(night);
+      sky.setPhase(t);
+      const glow = night ? 2.6 : t === 'day' ? 1 : 1.7;
       [buildings.group, island.group].forEach((g) =>
         g.traverse((o) => {
           const m = o.material;
@@ -101,7 +102,7 @@ export default function WorldCanvas({
           if (o.userData.dayGlow === undefined) {
             o.userData.dayGlow = o.userData.baseEmissiveIntensity ?? m.emissiveIntensity;
           }
-          const v = o.userData.dayGlow * (night ? 2.6 : 1);
+          const v = o.userData.dayGlow * glow;
           if (o.userData.baseEmissiveIntensity !== undefined) {
             o.userData.baseEmissiveIntensity = v;
           } else {
