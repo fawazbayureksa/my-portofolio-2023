@@ -5,7 +5,11 @@ import {
   createWindwrittenTree,
   TREE_PALETTES,
 } from '../kits/nature/windwritten-tree.js';
-import { sampleIslandHeight } from '../islands/FloatingIsland.js';
+import {
+  getCoastRadius,
+  getRiverCenterX,
+  sampleIslandHeight,
+} from '../islands/FloatingIsland.js';
 
 function mat(color, roughness = 0.78, extra = {}) {
   return new THREE.MeshStandardMaterial({
@@ -1217,6 +1221,46 @@ export function createInteractiveBuildings(locations) {
     root.add(tree.group);
     if (tree.animate) swayCallbacks.push(tree.animate);
   });
+
+  // Dense forest around the volcano skirt and island flanks, kept clear of landmarks, river, and pool
+  let forestSeed = 90210;
+  const frand = () => {
+    forestSeed = (forestSeed * 1664525 + 1013904223) % 4294967296;
+    return forestSeed / 4294967296;
+  };
+  const forestPalettes = [
+    TREE_PALETTES.pine,
+    TREE_PALETTES.pine,
+    TREE_PALETTES.autumn,
+    TREE_PALETTES.windwritten,
+    TREE_PALETTES.meadow,
+  ];
+  let placedTrees = 0;
+  for (let tries = 0; tries < 900 && placedTrees < 30; tries++) {
+    const ang = frand() * Math.PI * 2;
+    const rad = 2.5 + frand() * 6;
+    const tx = Math.cos(ang) * rad;
+    const tz = Math.sin(ang) * rad;
+    const coast = getCoastRadius(Math.atan2(tz, tx));
+    if (rad > coast * 0.84) continue;
+    if (!(tz < 1.2 || rad > coast * 0.7)) continue;
+    if (Math.hypot(tx - 0.2, tz + 4.6) < 3.1) continue;
+    if (locations.some((l) => Math.hypot(tx - l.position[0], tz - l.position[2]) < 2.7)) continue;
+    if (tz > 0.5 && Math.abs(tx - getRiverCenterX(tz)) < 1.7) continue;
+    if (Math.hypot((tx + 1.65) * 0.92, tz - 1.05) < 2.0) continue;
+    if (decorPlacements.some((p) => Math.hypot(tx - p.xz[0], tz - p.xz[1]) < 1.1)) continue;
+    const palette = forestPalettes[Math.floor(frand() * forestPalettes.length)];
+    const isPine = palette === TREE_PALETTES.pine;
+    const height = 1.7 + frand() * 1.0;
+    const seed = 200 + placedTrees;
+    const tree = isPine
+      ? createWindwrittenPine({ height, seed, palette })
+      : createWindwrittenTree({ height, seed, palette, leavesPerTwig: 14, withPebbles: false });
+    tree.group.position.set(tx, sampleIslandHeight(tx, tz) - 0.02, tz);
+    root.add(tree.group);
+    if (tree.animate) swayCallbacks.push(tree.animate);
+    placedTrees++;
+  }
 
   const hoverHighlightColor = new THREE.Color('#fde68a');
   const tmpEmissive = new THREE.Color();

@@ -68,10 +68,10 @@ export function sampleIslandHeight(x, z) {
     const northFrac = THREE.MathUtils.clamp((0.6 - z) / 5.5, 0, 1);
     h += northFrac * 0.46;
   }
-  const dMtn = Math.hypot(x - 0.2, z - (-2.2));
-  if (dMtn < 5.0) {
-    const mFrac = 1 - dMtn / 5.0;
-    h += mFrac * mFrac * 0.65;
+  const dMtn = Math.hypot(x - 0.2, z - (-4.6));
+  if (dMtn < 5.4) {
+    const mFrac = 1 - dMtn / 5.4;
+    h += mFrac * mFrac * 0.3;
   }
 
   // Gentle grassy bluff swells on outer flanks
@@ -149,8 +149,8 @@ function buildSculptedIslandLandmass() {
   const group = new THREE.Group();
   const rng = mulberry32(707);
 
-  const angularSegs = 48;
-  const radialRings = 16;
+  const angularSegs = 96;
+  const radialRings = 26;
 
   // 1. Contoured Top Meadow + Carved Riverbed Mesh
   const topPos = [];
@@ -165,9 +165,9 @@ function buildSculptedIslandLandmass() {
       const maxR = getCoastRadius(theta);
       // Slight interior vertex jitter (zero at center & rim so boundary stays watertight)
       const jitterR =
-        ir > 0 && ir < radialRings ? (rng() - 0.5) * 0.18 : 0;
+        ir > 0 && ir < radialRings ? (rng() - 0.5) * 0.09 : 0;
       const jitterA =
-        ir > 0 && ir < radialRings ? (rng() - 0.5) * 0.045 : 0;
+        ir > 0 && ir < radialRings ? (rng() - 0.5) * 0.02 : 0;
       const r = frac * maxR + jitterR;
       const x = Math.cos(theta + jitterA) * r;
       const z = Math.sin(theta + jitterA) * r;
@@ -240,15 +240,14 @@ function buildSculptedIslandLandmass() {
   const topGeo = new THREE.BufferGeometry();
   topGeo.setAttribute('position', new THREE.Float32BufferAttribute(topPos, 3));
   topGeo.setAttribute('color', new THREE.Float32BufferAttribute(topCol, 3));
-  topGeo.computeVertexNormals();
+  smoothNormals(topGeo);
 
   const topMesh = new THREE.Mesh(
     topGeo,
     new THREE.MeshStandardMaterial({
       vertexColors: true,
-      roughness: 0.82,
+      roughness: 0.85,
       metalness: 0,
-      flatShading: true,
     })
   );
   topMesh.castShadow = true;
@@ -343,7 +342,7 @@ function buildSculptedIslandLandmass() {
         0.48 * Math.cos(4 * theta + 0.6) +
         0.32 * Math.sin(6 * theta - 0.9) +
         0.24 * Math.cos(9 * theta + idx * 0.7);
-      const r = Math.max(0.25, baseR + rib * step.crag + (rng() - 0.5) * 0.28);
+      const r = Math.max(0.25, baseR + rib * step.crag * 1.35 + (rng() - 0.5) * 0.5);
       // Slight keel drift for natural hand-sculpted silhouette
       const driftX = 0.18 * (idx / rockDepthSteps.length);
       const driftZ = -0.14 * (idx / rockDepthSteps.length);
@@ -357,11 +356,15 @@ function buildSculptedIslandLandmass() {
   const cRockMid = new THREE.Color('#9f7868');
   const cRockSlate = new THREE.Color('#886a5e');
   const cRockOchre = new THREE.Color('#c29a82');
-  const pickRockCol = () => {
+  const cStrata = new THREE.Color('#6a4e42');
+  const pickRockCol = (y = 0) => {
     const r = rng();
     const base =
       r < 0.32 ? cRockWarm : r < 0.64 ? cRockMid : r < 0.84 ? cRockSlate : cRockOchre;
-    return base.clone().offsetHSL((rng() - 0.5) * 0.012, 0, (rng() - 0.5) * 0.035);
+    const col = base.clone().offsetHSL((rng() - 0.5) * 0.012, 0, (rng() - 0.5) * 0.035);
+    // Horizontal sedimentary banding, like the layered cliff faces in the reference
+    if (Math.sin(y * 3.6 + rng() * 0.6) > 0.35) col.lerp(cStrata, 0.45);
+    return col;
   };
 
   for (let ir = 0; ir < rockRings.length - 1; ir++) {
@@ -376,8 +379,8 @@ function buildSculptedIslandLandmass() {
         lower[ia],
         lower[next],
         upper[next],
-        pickRockCol(),
-        pickRockCol()
+        pickRockCol((upper[ia][1] + lower[ia][1]) / 2),
+        pickRockCol((upper[next][1] + lower[next][1]) / 2)
       );
     }
   }
@@ -393,15 +396,14 @@ function buildSculptedIslandLandmass() {
   const hullGeo = new THREE.BufferGeometry();
   hullGeo.setAttribute('position', new THREE.Float32BufferAttribute(hullPos, 3));
   hullGeo.setAttribute('color', new THREE.Float32BufferAttribute(hullCol, 3));
-  hullGeo.computeVertexNormals();
+  smoothNormals(hullGeo);
 
   const hullMesh = new THREE.Mesh(
     hullGeo,
     new THREE.MeshStandardMaterial({
       vertexColors: true,
-      roughness: 0.88,
+      roughness: 0.9,
       metalness: 0,
-      flatShading: true,
     })
   );
   hullMesh.castShadow = true;
@@ -595,52 +597,343 @@ function buildAlpinePeakMesh({
   return mesh;
 }
 
+function smoothNormals(geo) {
+  const pos = geo.attributes.position;
+  const key = (i) =>
+    `${Math.round(pos.getX(i) * 1e3)},${Math.round(pos.getY(i) * 1e3)},${Math.round(pos.getZ(i) * 1e3)}`;
+  const acc = new Map();
+  const a = new THREE.Vector3();
+  const b = new THREE.Vector3();
+  const c = new THREE.Vector3();
+  const n = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i += 3) {
+    a.fromBufferAttribute(pos, i);
+    b.fromBufferAttribute(pos, i + 1);
+    c.fromBufferAttribute(pos, i + 2);
+    n.crossVectors(b.sub(a), c.sub(a));
+    for (let v = 0; v < 3; v++) {
+      const k = key(i + v);
+      const s = acc.get(k) || new THREE.Vector3();
+      s.add(n);
+      acc.set(k, s);
+    }
+  }
+  const out = new Float32Array(pos.count * 3);
+  for (let i = 0; i < pos.count; i++) {
+    const s = acc.get(key(i)).clone().normalize();
+    out[i * 3] = s.x;
+    out[i * 3 + 1] = s.y;
+    out[i * 3 + 2] = s.z;
+  }
+  geo.setAttribute('normal', new THREE.BufferAttribute(out, 3));
+}
+
+/**
+ * Mount Fuji: a single symmetric stratovolcano with a concave exponential skirt, a truncated
+ * crater, radial erosion gullies, and a ragged snow line with fingers of snow running down the gullies.
+ * Built as one indexed, smooth-shaded vertex-colored mesh.
+ */
+function buildFujiMesh({
+  baseRadius = 4.7,
+  height = 3.9,
+  radialSegs = 112,
+  heightRings = 64,
+  seed = 808,
+}) {
+  const rng = mulberry32(seed);
+  const profile = [];
+  for (let ih = 0; ih <= heightRings; ih++) {
+    const t = ih / heightRings;
+    profile.push({ t, r: baseRadius * (0.13 + 0.87 * Math.pow(1 - t, 1.7)), y: height * t - 0.25 });
+  }
+  const rimR = profile[profile.length - 1].r;
+  profile.push({ t: 1, r: rimR * 0.8, y: height - 0.08 });
+  profile.push({ t: 1, r: rimR * 0.45, y: height - 0.3 });
+  profile.push({ t: 1, r: rimR * 0.15, y: height - 0.36 });
+
+  const rock = [new THREE.Color('#6b5a50'), new THREE.Color('#85705f'), new THREE.Color('#574841')];
+  const forest = new THREE.Color('#4f8a49');
+  const snow = new THREE.Color('#f8fbff');
+  const snowShade = new THREE.Color('#d3e3f4');
+  const tmp = new THREE.Color();
+
+  const positions = [];
+  const colors = [];
+  const smooth = (x, e0, e1) => THREE.MathUtils.smoothstep(x, e0, e1);
+
+  profile.forEach((p) => {
+    for (let ia = 0; ia < radialSegs; ia++) {
+      const th = (ia / radialSegs) * Math.PI * 2;
+      const gully =
+        0.5 * Math.cos(9 * th + 0.8) + 0.32 * Math.cos(17 * th - 1.4) + 0.2 * Math.cos(31 * th + 2.2);
+      const mid = Math.sin(Math.min(1, p.t) * Math.PI) * 0.6 + 0.15;
+      const r = p.r * (1 + 0.04 * gully * mid) + (rng() - 0.5) * 0.03 * mid;
+      positions.push(Math.cos(th) * r, p.y + (rng() - 0.5) * 0.02, Math.sin(th) * r);
+
+      const snowLine = 0.6 + 0.075 * Math.cos(13 * th + 1.0) + 0.05 * Math.cos(27 * th) - 0.06 * gully;
+      const s = smooth(p.t, snowLine - 0.025, snowLine + 0.025);
+      const pick = 0.5 + 0.5 * Math.sin(th * 7 + p.t * 30);
+      tmp.copy(rock[0]).lerp(rock[1], pick).lerp(rock[2], Math.max(0, -gully) * 0.5);
+      tmp.lerp(forest, 1 - smooth(p.t, 0.08, 0.2));
+      tmp.lerp(s > 0.5 ? snow : snowShade, s > 0 ? Math.min(1, s * 1.2) : 0);
+      colors.push(tmp.r, tmp.g, tmp.b);
+    }
+  });
+  const last = profile[profile.length - 1];
+  positions.push(0, last.y - 0.02, 0);
+  colors.push(snowShade.r, snowShade.g, snowShade.b);
+
+  const idx = [];
+  for (let i = 0; i < profile.length - 1; i++) {
+    for (let ia = 0; ia < radialSegs; ia++) {
+      const nx = (ia + 1) % radialSegs;
+      const a = i * radialSegs + ia;
+      const b = i * radialSegs + nx;
+      const c = (i + 1) * radialSegs + nx;
+      const d = (i + 1) * radialSegs + ia;
+      idx.push(a, c, b, a, d, c);
+    }
+  }
+  const center = profile.length * radialSegs;
+  const lastBase = (profile.length - 1) * radialSegs;
+  for (let ia = 0; ia < radialSegs; ia++) {
+    idx.push(lastBase + ia, center, lastBase + ((ia + 1) % radialSegs));
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  geo.setIndex(idx);
+  geo.computeVertexNormals();
+  const mesh = new THREE.Mesh(
+    geo,
+    new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      roughness: 0.92,
+      metalness: 0,
+      side: THREE.DoubleSide,
+    })
+  );
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  return mesh;
+}
+
+const FUJI_DIMS = { baseRadius: 4.7, height: 3.6 };
+
+/**
+ * Active-volcano effects parented to the mountain mesh (local coordinates): a glowing crater lava lake,
+ * a pulsing lava dome, glowing lava streams running down the slopes, ballistic lava bombs, and smoke puffs.
+ */
+function createVolcanoLava({ baseRadius, height }) {
+  const group = new THREE.Group();
+  const profileR = (t) => baseRadius * (0.13 + 0.87 * Math.pow(1 - t, 1.7));
+  const profileY = (t) => height * t - 0.25;
+  const makeLavaMat = () =>
+    new THREE.MeshStandardMaterial({
+      color: '#ff8a1f',
+      emissive: '#ff4a05',
+      emissiveIntensity: 1.5,
+      roughness: 0.5,
+    });
+  const disposables = [];
+
+  const poolMat = makeLavaMat();
+  const pool = new THREE.Mesh(new THREE.CircleGeometry(0.42, 20), poolMat);
+  pool.rotation.x = -Math.PI / 2;
+  pool.position.y = height - 0.18;
+  const mound = new THREE.Mesh(new THREE.IcosahedronGeometry(0.27, 1), poolMat);
+  mound.position.y = height - 0.12;
+  group.add(pool, mound);
+  disposables.push(pool.geometry, mound.geometry, poolMat);
+
+  // Lava flows: wide, irregular ribbons hugging the slope. They start narrow at the rim, spread into
+  // lobed tongues downhill, and fade from a white-yellow molten core to a dark cooled crust at the edges.
+  const FLOW_COLS = 9;
+  const FLOW_ROWS = 44;
+  const coreColors = ['#fff1a8', '#ffc83d', '#ff8a1f', '#e24a0c', '#7a2108'].map(
+    (c) => new THREE.Color(c)
+  );
+  const flowDefs = [
+    { ang: 0.35, reach: 0.3, wide: 1.0 },
+    { ang: 1.35, reach: 0.42, wide: 0.7 },
+    { ang: 2.2, reach: 0.26, wide: 1.15 },
+    { ang: 3.45, reach: 0.38, wide: 0.85 },
+    { ang: 4.55, reach: 0.28, wide: 1.1 },
+    { ang: 5.5, reach: 0.4, wide: 0.75 },
+  ];
+  const tmpCol = new THREE.Color();
+  const streams = flowDefs.map((def, i) => {
+    const positions = [];
+    const colors = [];
+    const indices = [];
+    for (let k = 0; k <= FLOW_ROWS; k++) {
+      const u = k / FLOW_ROWS;
+      const t = 0.99 - u * (0.99 - def.reach);
+      const meander = 0.09 * Math.sin(u * 7 + i * 1.9) + 0.05 * Math.sin(u * 17 + i);
+      const baseR = profileR(t) + 0.09 + (1 - t) * 0.05;
+      const noise = 1 + 0.28 * Math.sin(k * 1.7 + i * 2.1) + 0.14 * Math.sin(k * 4.3 + i);
+      let halfW = (0.05 + 0.26 * Math.pow(u, 0.75)) * def.wide * noise;
+      // rounded, lobed tongue at the flow front
+      if (u > 0.86) halfW *= Math.sqrt(Math.max(0.02, 1 - (u - 0.86) / 0.14));
+      const heat = 1 - u * 0.55 + 0.18 * Math.sin(u * 20 + i * 3);
+      for (let c = 0; c < FLOW_COLS; c++) {
+        const s = (c / (FLOW_COLS - 1)) * 2 - 1;
+        const th = def.ang + meander + (s * halfW) / baseR;
+        const lift = 0.1 - Math.abs(s) * 0.04;
+        positions.push(Math.cos(th) * baseR, profileY(t) + lift, Math.sin(th) * baseR);
+        const edge = Math.abs(s);
+        const coolness = THREE.MathUtils.clamp(edge * 1.15 + (1 - heat) * 0.7, 0, 0.999);
+        const f = coolness * (coreColors.length - 1);
+        const lo = Math.floor(f);
+        tmpCol.copy(coreColors[lo]).lerp(coreColors[lo + 1], f - lo);
+        colors.push(tmpCol.r, tmpCol.g, tmpCol.b);
+      }
+    }
+    for (let k = 0; k < FLOW_ROWS; k++) {
+      for (let c = 0; c < FLOW_COLS - 1; c++) {
+        const a = k * FLOW_COLS + c;
+        const b = a + 1;
+        const d = a + FLOW_COLS;
+        indices.push(a, d, b, b, d, d + 1);
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+    geo.setIndex(indices);
+    const mat = new THREE.MeshBasicMaterial({
+      vertexColors: true,
+      side: THREE.DoubleSide,
+      fog: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -2,
+      polygonOffsetUnits: -2,
+    });
+    group.add(new THREE.Mesh(geo, mat));
+    disposables.push(geo, mat);
+    return { mat };
+  });
+
+  const light = new THREE.PointLight('#ff6a1a', 5, 9, 2);
+  light.position.y = height + 0.7;
+  group.add(light);
+
+  // Lava bombs thrown out of the crater
+  const count = 44;
+  const pos = new Float32Array(count * 3);
+  const vel = new Float32Array(count * 3);
+  const age = new Float32Array(count);
+  const life = new Float32Array(count);
+  const respawn = (i, startAge) => {
+    const a = Math.random() * Math.PI * 2;
+    const h = 0.25 + Math.random() * 0.55;
+    pos[i * 3] = Math.cos(a) * 0.1;
+    pos[i * 3 + 1] = height - 0.1;
+    pos[i * 3 + 2] = Math.sin(a) * 0.1;
+    vel[i * 3] = Math.cos(a) * h;
+    vel[i * 3 + 1] = 1.9 + Math.random() * 1.3;
+    vel[i * 3 + 2] = Math.sin(a) * h;
+    life[i] = 1.2 + Math.random() * 1.0;
+    age[i] = startAge;
+  };
+  for (let i = 0; i < count; i++) respawn(i, Math.random() * 1.5);
+  const bombGeo = new THREE.BufferGeometry();
+  bombGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const bombMat = new THREE.PointsMaterial({
+    color: '#ff8a2b',
+    size: 0.16,
+    transparent: true,
+    opacity: 0.95,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    fog: false,
+  });
+  const bombs = new THREE.Points(bombGeo, bombMat);
+  bombs.frustumCulled = false;
+  group.add(bombs);
+  disposables.push(bombGeo, bombMat);
+
+  // Smoke plume
+  const puffGeo = new THREE.IcosahedronGeometry(1, 1);
+  const puffs = Array.from({ length: 6 }, (_, i) => {
+    const mat = new THREE.MeshStandardMaterial({
+      color: '#4b4650',
+      roughness: 1,
+      transparent: true,
+      opacity: 0.4,
+      depthWrite: false,
+    });
+    const mesh = new THREE.Mesh(puffGeo, mat);
+    group.add(mesh);
+    disposables.push(mat);
+    return { mesh, mat, phase: i / 6 };
+  });
+  disposables.push(puffGeo);
+
+  return {
+    group,
+    animate(elapsed, dt) {
+      const pulse = 0.5 + 0.5 * Math.sin(elapsed * 2.4);
+      poolMat.emissiveIntensity = 1.5 + pulse * 1.0;
+      mound.scale.set(1 + 0.14 * pulse, 0.6 + 0.3 * pulse, 1 + 0.14 * pulse);
+      streams.forEach((s, i) => {
+        s.mat.color.setScalar(0.82 + 0.18 * Math.sin(elapsed * 1.8 - i * 1.3));
+      });
+      light.intensity = 4 + pulse * 3;
+
+      for (let i = 0; i < count; i++) {
+        age[i] += dt;
+        vel[i * 3 + 1] -= 2.4 * dt;
+        pos[i * 3] += vel[i * 3] * dt;
+        pos[i * 3 + 1] += vel[i * 3 + 1] * dt;
+        pos[i * 3 + 2] += vel[i * 3 + 2] * dt;
+        if (age[i] > life[i]) respawn(i, 0);
+      }
+      bombGeo.attributes.position.needsUpdate = true;
+
+      puffs.forEach((p) => {
+        const u = (elapsed * 0.16 + p.phase) % 1;
+        p.mesh.position.set(0.5 * u, height + 0.1 + u * 2.4, 0.2 * u);
+        p.mesh.scale.setScalar(0.22 + u * 0.75);
+        p.mat.opacity = (1 - u) * 0.45;
+      });
+    },
+    dispose() {
+      disposables.forEach((d) => d.dispose());
+    },
+  };
+}
+
 function createAlpineMountainMassif() {
   const massif = new THREE.Group();
 
-  // Main towering central summit
-  const mainPeak = buildAlpinePeakMesh({
-    baseRadius: 3.75,
-    height: 5.35,
-    radialSegs: 28,
-    heightRings: 15,
-    snowStartFrac: 0.54,
-    leanX: 0.22,
-    leanZ: -0.16,
-    seed: 303,
-  });
-  mainPeak.position.set(0.22, 2.02, -2.25);
-  massif.add(mainPeak);
+  const fuji = buildFujiMesh({ ...FUJI_DIMS });
+  fuji.position.set(0.2, 2.1, -4.4);
+  massif.add(fuji);
+  const lava = createVolcanoLava(FUJI_DIMS);
+  fuji.add(lava.group);
 
-  // West snow-streaked alpine crag ridge (prominent secondary summit visible above treeline)
-  const westCrag = buildAlpinePeakMesh({
-    baseRadius: 2.35,
-    height: 4.18,
-    radialSegs: 20,
-    heightRings: 12,
-    snowStartFrac: 0.58,
-    leanX: -0.34,
-    leanZ: -0.08,
-    seed: 317,
+  // Low craggy foothill ridges flanking the volcano (no snow)
+  [
+    { x: -3.4, z: -6.6, r: 1.7, h: 2.0, seed: 411, lean: -0.2 },
+    { x: 3.8, z: -6.2, r: 1.5, h: 1.7, seed: 412, lean: 0.2 },
+  ].forEach((s) => {
+    const ridge = buildAlpinePeakMesh({
+      baseRadius: s.r,
+      height: s.h,
+      radialSegs: 18,
+      heightRings: 9,
+      snowStartFrac: 2,
+      leanX: s.lean,
+      leanZ: 0,
+      seed: s.seed,
+    });
+    ridge.position.set(s.x, 2.0, s.z);
+    massif.add(ridge);
   });
-  westCrag.position.set(-1.92, 2.02, -2.25);
-  massif.add(westCrag);
 
-  // East rocky shoulder spire with alpine snow cap
-  const eastShoulder = buildAlpinePeakMesh({
-    baseRadius: 2.05,
-    height: 3.72,
-    radialSegs: 18,
-    heightRings: 11,
-    snowStartFrac: 0.63,
-    leanX: 0.32,
-    leanZ: -0.08,
-    seed: 331,
-  });
-  eastShoulder.position.set(1.98, 2.04, -2.15);
-  massif.add(eastShoulder);
-
-  return massif;
+  return { group: massif, animate: lava.animate, dispose: lava.dispose };
 }
 
 /**
@@ -1258,7 +1551,8 @@ export function createFloatingIsland() {
   group.add(buildSculptedIslandLandmass());
 
   // 2. Stylized multi-peak alpine mountain massif
-  group.add(createAlpineMountainMassif());
+  const massifRig = createAlpineMountainMassif();
+  group.add(massifRig.group);
 
   // 3. Natural boulder & cliff formations across foothills and meadow rims
   const rockFormations = [
@@ -1316,10 +1610,12 @@ export function createFloatingIsland() {
           item.basePos[1] + Math.sin(elapsed * 0.9 + item.phase) * 0.22;
       });
       waterSystem.animate(elapsed, dt);
+      massifRig.animate(elapsed, dt);
       swayCallbacks.forEach((fn) => fn(dt));
     },
     dispose() {
       waterSystem.dispose();
+      massifRig.dispose();
     },
   };
 }
