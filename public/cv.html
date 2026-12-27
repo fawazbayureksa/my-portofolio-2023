@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fawwaz Bayureksa - Curriculum Vitae | Full Stack Software Developer</title>
+  <meta
+    name="description"
+    content="Curriculum Vitae of Fawwaz Bayureksa, Full Stack Software Developer based in Jakarta and Makassar, Indonesia. Experienced in React.js, Next.js, React Native, Swift, Laravel, Golang, PostgreSQL, Redis, and RabbitMQ."
+  />
+  <link rel="canonical" href="https://fawwazbayureksa.xyz/cv.html" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /*
+      Design System Decisions (R-31):
+      - Palette: Warm ivory (#fffdf7), parchment (#f7f1e3), deep timber ink (#2d2016), structural sky blue (#135b8f),
+        and one deliberate amber CTA accent (#f6ad3c) match the sunlit 3D island portfolio while exceeding WCAG AA.
+      - Dark Theme: Timber Night (#1e1610 surface, #f7f1e3 ink, #7cc6f8 sky) gives evening screen readers comfortable contrast,
+        while @media print always forces crisp dark ink on pure white A4 paper.
+      - Typography: Fredoka headings connect visually to the 3D island HUD; Nunito Sans keeps dense CV bullets legible on screen and at 9.5pt in print.
+      - Layout & Rhythm (RHYTHM 2): Asymmetric masthead ledger, weighted career timeline (senior roles featured, internships compact),
+        tiered projects (3 flagship systems + 6 compact entries), categorized skill matrix, and 2-column bottom split.
+      - Radii & Elevation: Stepped radii (16px sheet, 12px cards, 10px controls, 6px tags); shadow used once on .sheet to lift paper from desk.
+    */
+    :root {
+      --bg-desk: #f7f1e3;
+      --surface: #fffdf7;
+      --card: #f7f1e3;
+      --card-highlight: #efe5d0;
+      --ink: #2d2016;
+      --muted: #5e4736;
+      --border: #d8c7b0;
+      --border-control: #7a6048;
+      --sky: #135b8f;
+      --sky-soft: #e6f4fc;
+      --sky-ink: #0e4d7a;
+      --sky-border: #5a95c0;
+      --accent: #f6ad3c;
+      --accent-hover: #f59e0b;
+      --accent-active: #e58e09;
+      --accent-border: #8a5306;
+      --accent-ink: #2d2016;
+      --shadow-sheet: 0 12px 32px rgba(45, 32, 22, 0.09);
+
+      --radius-sheet: 16px;
+      --radius-card: 12px;
+      --radius-control: 10px;
+      --radius-tag: 6px;
+    }
+
+    html[data-theme="dark"] {
+      --bg-desk: #150f0b;
+      --surface: #1e1610;
+      --card: #291e16;
+      --card-highlight: #35271d;
+      --ink: #f7f1e3;
+      --muted: #d5c3ad;
+      --border: #4b392b;
+      --border-control: #a98e74;
+      --sky: #7cc6f8;
+      --sky-soft: #162b3a;
+      --sky-ink: #9ad5fb;
+      --sky-border: #4f8eba;
+      --accent: #f6ad3c;
+      --accent-hover: #fbbf58;
+      --accent-active: #e89b25;
+      --accent-border: #ffd285;
+      --accent-ink: #1e1610;
+      --shadow-sheet: 0 16px 38px rgba(0, 0, 0, 0.42);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-desk);
+      color: var(--ink);
+      font-family: 'Nunito Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 1rem;
+      line-height: 1.55;
+      padding: 24px 16px 40px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Base interactive affordance layer (R-39) */
+    a[href],
+    button:not(:disabled),
+    summary,
+    select,
+    label[for],
+    [role="button"]:not([aria-disabled="true"]) {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [aria-disabled="true"] {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    /* High-contrast keyboard focus ring >= 3:1 across both themes (R-32) */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--sky);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -120px;
+      z-index: 100;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 16px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 2px solid var(--accent-border);
+      border-radius: var(--radius-control);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: 'Fredoka', system-ui, sans-serif;
+      margin: 0;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    /* Top utility bar & section jump navigation */
+    .site-toolbar {
+      max-width: 920px;
+      margin: 0 auto 16px;
+    }
+
+    .toolbar-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 8px 12px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .jump-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 8px 10px;
+      border-radius: var(--radius-control);
+      border: 1.5px solid transparent;
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+    }
+
+    .jump-link:hover {
+      background: var(--card);
+      border-color: var(--border-control);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .jump-link:active {
+      background: var(--card-highlight);
+      transform: translateY(1px);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      line-height: 1.2;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 10px 15px;
+      border-radius: var(--radius-control);
+      border: 1.5px solid var(--border-control);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--card);
+      border-color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .btn:active:not(:disabled) {
+      background: var(--card-highlight);
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent-border);
+      color: var(--accent-ink);
+      font-weight: 800;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--ink);
+      color: var(--accent-ink);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      background: var(--accent-active);
+      transform: translateY(1px);
+    }
+
+    .btn-icon {
+      flex-shrink: 0;
+    }
+
+    html[data-theme="dark"] #theme-icon-moon,
+    html:not([data-theme="dark"]) #theme-icon-sun {
+      display: none;
+    }
+
+    /* Main paper sheet */
+    .sheet {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sheet);
+      box-shadow: var(--shadow-sheet);
+      overflow: hidden;
+    }
+
+    /* Identity motif echoing world-ui.css panel horizon strip */
+    .sheet-horizon {
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--sky) 0%, var(--sky) 72%, var(--accent) 72%, var(--accent) 100%);
+    }
+
+    .sheet-inner {
+      padding: 38px 42px 36px;
+    }
+
+    /* 1. Masthead */
+    .cv-masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 24px 28px;
+      align-items: start;
+      padding-bottom: 24px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .cv-name {
+      font-size: clamp(1.85rem, 3.2vw, 2.35rem);
+      line-height: 1.12;
+    }
+
+    .cv-role {
+      color: var(--sky);
+      font-weight: 800;
+      font-size: 1.04rem;
+      margin-top: 6px;
+    }
+
+    .cv-location {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .cv-summary {
+      margin-top: 14px;
+      font-size: 0.95rem;
+      line-height: 1.58;
+      color: var(--ink);
+    }
+
+    .contact-ledger {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .contact-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--radius-control);
+      background: var(--card);
+      border: 1.5px solid var(--border-control);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+    }
+
+    .contact-chip:hover {
+      background: var(--card-highlight);
+      border-color: var(--ink);
+    }
+
+    .contact-chip:hover .contact-value {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .contact-chip:active {
+      transform: translateY(1px);
+    }
+
+    .contact-label {
+      font-weight: 800;
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .contact-value {
+      font-weight: 700;
+      color: var(--sky);
+      text-align: right;
+      word-break: break-word;
+    }
+
+    /* Section structure */
+    .cv-section {
+      margin-top: 26px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .cv-section--first {
+      border-top: none;
+      padding-top: 4px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+
+    .section-note {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* 2. Work Experience */
+    .exp-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .exp-item {
+      padding: 16px 18px;
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .exp-item--featured {
+      background: var(--card);
+      border: 1.5px solid var(--border-control);
+    }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+
+    .item-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .item-period {
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: var(--sky);
+      white-space: nowrap;
+    }
+
+    .item-org-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      margin-top: 3px;
+    }
+
+    .item-org {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .item-loc {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .cv-list {
+      margin: 10px 0 0;
+      padding-left: 19px;
+      font-size: 0.92rem;
+      line-height: 1.52;
+      color: var(--ink);
+    }
+
+    .cv-list li + li {
+      margin-top: 5px;
+    }
+
+    .delivered-strip {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.86rem;
+      line-height: 1.48;
+      color: var(--ink);
+    }
+
+    .delivered-label {
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.25;
+      padding: 3px 9px;
+      border-radius: var(--radius-tag);
+      background: var(--surface);
+      border: 1px solid var(--border-control);
+      color: var(--ink);
+    }
+
+    .exp-item:not(.exp-item--featured) .tag {
+      background: var(--card);
+    }
+
+    .tag--sky {
+      background: var(--sky-soft);
+      border-color: var(--sky-border);
+      color: var(--sky-ink);
+    }
+
+    /* Compact early-career internships grid */
+    .internships-subhead {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 18px 0 10px;
+    }
+
+    .internship-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .internship-card {
+      padding: 13px 15px;
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    /* 3. Selected Projects: 3 flagship systems + 2-column ledger */
+    .flagship-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .project-featured {
+      padding: 15px 17px;
+      border-radius: var(--radius-card);
+      background: var(--card);
+      border: 1.5px solid var(--border-control);
+    }
+
+    .project-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+
+    .project-role {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--sky);
+    }
+
+    .project-desc {
+      margin-top: 6px;
+      font-size: 0.91rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .project-ledger {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .project-compact {
+      padding: 13px 15px;
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .project-link-row {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .inline-action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--radius-control);
+      border: 1.5px solid var(--border-control);
+      background: var(--card);
+      color: var(--sky);
+      font-size: 0.83rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+    }
+
+    .inline-action-link:hover {
+      background: var(--card-highlight);
+      border-color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .inline-action-link:active {
+      transform: translateY(1px);
+    }
+
+    /* 4. Technical Skills Matrix */
+    .skills-matrix {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .skill-row {
+      display: grid;
+      grid-template-columns: 185px minmax(0, 1fr);
+      gap: 8px 16px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: var(--radius-card);
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    .skill-cat {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    .skill-items {
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* 5. Bottom asymmetric 2-column split: Education | Competencies & Languages */
+    .bottom-split {
+      margin-top: 26px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 24px 28px;
+      align-items: start;
+    }
+
+    .bottom-col {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .edu-card {
+      padding: 15px 16px;
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .edu-card + .edu-card {
+      margin-top: 12px;
+      background: var(--surface);
+    }
+
+    .gpa-badge {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: var(--radius-tag);
+      background: var(--sky-soft);
+      border: 1px solid var(--sky-border);
+      color: var(--sky-ink);
+    }
+
+    .competency-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .lang-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .lang-card {
+      padding: 10px 13px;
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .lang-name {
+      display: block;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .lang-level {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Footer */
+    .cv-footer {
+      max-width: 920px;
+      margin: 16px auto 0;
+      padding: 12px 16px;
+      border-radius: var(--radius-card);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Tablet / Medium Laptop Reflow (601px - 880px) */
+    @media (max-width: 880px) {
+      .sheet-inner {
+        padding: 28px 26px;
+      }
+
+      .cv-masthead {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .contact-ledger {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .bottom-split {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .skill-row {
+        grid-template-columns: 155px minmax(0, 1fr);
+      }
+    }
+
+    /* Mobile Reflow (<= 600px) */
+    @media (max-width: 600px) {
+      body {
+        padding: 12px 10px 28px;
+      }
+
+      .toolbar-nav {
+        padding: 10px;
+      }
+
+      .toolbar-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .toolbar-group .btn {
+        flex: 1 1 auto;
+      }
+
+      .jump-links {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .sheet-inner {
+        padding: 20px 16px 22px;
+      }
+
+      .contact-ledger {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-chip {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 2px;
+      }
+
+      .contact-value {
+        text-align: left;
+      }
+
+      .exp-item,
+      .project-featured,
+      .project-compact,
+      .internship-card,
+      .edu-card {
+        padding: 14px;
+      }
+
+      .internship-grid,
+      .project-ledger,
+      .lang-list {
+        grid-template-columns: 1fr;
+      }
+
+      .skill-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 12px;
+      }
+
+      .cv-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* Reduced motion accessibility (R-39) */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .btn,
+      .jump-link,
+      .contact-chip,
+      .inline-action-link {
+        transition: none !important;
+      }
+    }
+
+    /* Print / A4 PDF stylesheet: crisp ink on white paper even if dark theme is active */
+    @page {
+      size: A4;
+      margin: 11mm 13mm;
+    }
+
+    @media print {
+      :root,
+      html[data-theme="dark"],
+      html[data-theme="light"] {
+        --bg-desk: #ffffff;
+        --surface: #ffffff;
+        --card: #f9f6f0;
+        --card-highlight: #f3ede2;
+        --ink: #1a120b;
+        --muted: #4a3728;
+        --border: #cbb9a1;
+        --border-control: #8c7158;
+        --sky: #0f4c78;
+        --sky-soft: #eef6fc;
+        --sky-ink: #0c3f64;
+        --sky-border: #7aaed4;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #1a120b !important;
+        padding: 0;
+        font-size: 9.4pt;
+        line-height: 1.42;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .skip-link,
+      .site-toolbar,
+      .sheet-horizon,
+      .footer-actions {
+        display: none !important;
+      }
+
+      .sheet {
+        max-width: 100%;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        overflow: visible;
+      }
+
+      .sheet-inner {
+        padding: 0;
+      }
+
+      .cv-masthead {
+        grid-template-columns: 1.45fr 1fr;
+        gap: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1.5px solid #8c7158;
+      }
+
+      .cv-name {
+        font-size: 20pt;
+      }
+
+      .cv-role {
+        font-size: 10.2pt;
+        margin-top: 2px;
+      }
+
+      .cv-location {
+        font-size: 8.6pt;
+        margin-top: 2px;
+      }
+
+      .cv-summary {
+        margin-top: 8px;
+        font-size: 9pt;
+        line-height: 1.42;
+      }
+
+      .contact-ledger {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .contact-chip {
+        min-height: 0;
+        padding: 2px 0;
+        border: none;
+        border-radius: 0;
+        background: transparent !important;
+        font-size: 8.4pt;
+      }
+
+      .contact-label {
+        font-size: 7.6pt;
+      }
+
+      .cv-section {
+        margin-top: 13px;
+        padding-top: 11px;
+      }
+
+      .cv-section--first {
+        margin-top: 10px;
+        padding-top: 0;
+      }
+
+      .section-head {
+        margin-bottom: 7px;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .section-title {
+        font-size: 11pt;
+      }
+
+      .section-note {
+        font-size: 8pt;
+      }
+
+      .exp-stack {
+        gap: 9px;
+      }
+
+      .exp-item,
+      .internship-card,
+      .project-featured,
+      .project-compact,
+      .edu-card,
+      .lang-card,
+      .skill-row {
+        padding: 8px 10px;
+        border-radius: 6px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .item-title {
+        font-size: 9.8pt;
+      }
+
+      .item-period,
+      .project-role {
+        font-size: 8.3pt;
+      }
+
+      .item-org {
+        font-size: 8.8pt;
+      }
+
+      .item-loc {
+        font-size: 8.2pt;
+      }
+
+      .cv-list {
+        margin-top: 5px;
+        font-size: 8.8pt;
+        line-height: 1.38;
+      }
+
+      .cv-list li + li {
+        margin-top: 2px;
+      }
+
+      .delivered-strip {
+        margin-top: 6px;
+        padding-top: 5px;
+        font-size: 8.3pt;
+      }
+
+      .tags,
+      .skill-items,
+      .competency-grid {
+        gap: 4px;
+        margin-top: 5px;
+      }
+
+      .skill-items,
+      .competency-grid {
+        margin-top: 0;
+      }
+
+      .tag {
+        font-size: 7.6pt;
+        padding: 1px 6px;
+        border-radius: 4px;
+      }
+
+      .internships-subhead {
+        margin: 10px 0 6px;
+        font-size: 8.5pt;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .internship-grid,
+      .project-ledger {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+      }
+
+      .flagship-stack {
+        gap: 7px;
+      }
+
+      .project-desc {
+        margin-top: 3px;
+        font-size: 8.6pt;
+        line-height: 1.36;
+      }
+
+      .project-link-row {
+        margin-top: 3px;
+      }
+
+      .inline-action-link {
+        min-height: 0;
+        padding: 1px 6px;
+        border-radius: 4px;
+        font-size: 7.8pt;
+      }
+
+      .skills-matrix {
+        gap: 5px;
+      }
+
+      .skill-row {
+        grid-template-columns: 145px minmax(0, 1fr);
+        padding: 5px 8px;
+      }
+
+      .skill-cat {
+        font-size: 8.4pt;
+      }
+
+      .bottom-split {
+        margin-top: 13px;
+        padding-top: 11px;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 14px;
+      }
+
+      .bottom-col {
+        gap: 11px;
+      }
+
+      .gpa-badge {
+        margin-top: 4px;
+        font-size: 7.9pt;
+        padding: 1px 7px;
+      }
+
+      .cv-footer {
+        max-width: 100%;
+        margin-top: 10px;
+        padding: 6px 0 0;
+        border: none;
+        border-top: 1px solid #cbb9a1;
+        border-radius: 0;
+        font-size: 8pt;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to CV content</a>
+
+  <header class="site-toolbar">
+    <nav class="toolbar-nav" aria-label="Document navigation and actions">
+      <div class="toolbar-group">
+        <a class="btn" href="./">
+          <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5" />
+            <path d="M12 19l-7-7 7-7" />
+          </svg>
+          <span>Back to 3D Portfolio</span>
+        </a>
+      </div>
+
+      <ul class="jump-links">
+        <li><a class="jump-link" href="#experience">Experience</a></li>
+        <li><a class="jump-link" href="#projects">Projects</a></li>
+        <li><a class="jump-link" href="#skills">Skills</a></li>
+        <li><a class="jump-link" href="#education">Education</a></li>
+      </ul>
+
+      <div class="toolbar-group">
+        <button class="btn" id="theme-toggle" type="button" aria-pressed="false">
+          <svg class="btn-icon" id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="btn-icon" id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+          <span id="theme-label">Dark Theme</span>
+        </button>
+
+        <button class="btn btn-primary" id="print-btn" type="button">
+          <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          <span>Print / Save as PDF</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="sheet">
+    <div class="sheet-horizon" aria-hidden="true"></div>
+
+    <div class="sheet-inner">
+      <header class="cv-masthead">
+        <div>
+          <h1 class="cv-name">Fawwaz Bayureksa</h1>
+          <p class="cv-role">Full Stack Software Developer · Frontend &amp; Mobile Engineer</p>
+          <p class="cv-location">Jakarta &amp; Makassar, Indonesia · Open to Remote Roles &amp; Freelance Projects</p>
+          <p class="cv-summary">
+            Full stack software developer with over 5 years of experience building and operating web and mobile applications across fintech lending, multi-channel customer support, debt collection, warehouse logistics, education, and e-commerce. Experienced across the full delivery lifecycle: React.js and Next.js interfaces, React Native and Swift mobile apps, Laravel (PHP) and Golang (Gin) RESTful APIs, PostgreSQL and MySQL database design, background job queues with Redis and RabbitMQ, and Linux cloud deployments.
+          </p>
+        </div>
+
+        <ul class="contact-ledger" aria-label="Contact channels and developer profiles">
+          <li>
+            <a class="contact-chip" href="https://fawwazbayureksa.xyz/">
+              <span class="contact-label">Portfolio</span>
+              <span class="contact-value">fawwazbayureksa.xyz</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-chip" href="mailto:fawwazbayureksa@gmail.com">
+              <span class="contact-label">Email</span>
+              <span class="contact-value">fawwazbayureksa@gmail.com</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-chip" href="https://wa.me/6282394418669">
+              <span class="contact-label">Phone / WA</span>
+              <span class="contact-value">+62 823-9441-8669</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-chip" href="https://www.linkedin.com/in/fawwaz-bayureksa-406b891a3/">
+              <span class="contact-label">LinkedIn</span>
+              <span class="contact-value">in/fawwaz-bayureksa-406b891a3</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-chip" href="https://github.com/fawazbayureksa/?tab=repositories">
+              <span class="contact-label">GitHub</span>
+              <span class="contact-value">github.com/fawazbayureksa</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-chip" href="https://gitlab.com/fawazbayureksa">
+              <span class="contact-label">GitLab</span>
+              <span class="contact-value">gitlab.com/fawazbayureksa</span>
+            </a>
+          </li>
+        </ul>
+      </header>
+
+      <section id="experience" class="cv-section cv-section--first" aria-labelledby="heading-experience">
+        <div class="section-head">
+          <h2 id="heading-experience" class="section-title">Work Experience</h2>
+          <span class="section-note">5+ years shipping web, mobile, and operational software</span>
+        </div>
+
+        <div class="exp-stack">
+          <article class="exp-item exp-item--featured">
+            <div class="item-head">
+              <h3 class="item-title">Senior Full Stack Developer (Software Developer)</h3>
+              <span class="item-period">Jan 2023 - Present</span>
+            </div>
+            <div class="item-org-row">
+              <span class="item-org">PT Abadi Sejahtera Finansindo (Singa Fintech)</span>
+              <span class="item-loc">Jakarta, Indonesia</span>
+            </div>
+            <ul class="cv-list">
+              <li>Build, scale, and maintain full-stack fintech web platforms, RESTful backend services, and React Native mobile applications aligned with lending and operational workflows.</li>
+              <li>Engineered a unified customer service platform supporting phone call, email, live chat, and app review interactions, complete with ticket assignment, status tracking, and resolution lifecycle workflows.</li>
+              <li>Integrated cross-functional automated outreach with AI Rudder (robot call) and built routing logic and distribution strategies across SMS, WhatsApp, voice calls, and agent task queues.</li>
+              <li>Implemented asynchronous background job processing and real-time event pipelines using Redis queues and RabbitMQ to keep high-volume operational tasks responsive.</li>
+              <li>Revamped the public company website (singa.id) with a responsive layout, integrated blog, career portal, FAQ, and dynamic promotional campaign modules.</li>
+              <li>Designed custom relational database schemas, implemented authentication, authorization, and role-based access control (RBAC), tuned application performance, and deployed releases to production servers.</li>
+            </ul>
+            <p class="delivered-strip">
+              <span class="delivered-label">Key systems delivered:</span>
+              OmniCare Customer Service Platform · Desk Collection Management System · Field Collection Web &amp; Mobile App · Dynamic Marketing Automation System · Singa.id Corporate &amp; CMS Website
+            </p>
+            <div class="tags" aria-label="Technologies used at PT Abadi Sejahtera Finansindo">
+              <span class="tag tag--sky">React.js</span>
+              <span class="tag tag--sky">Next.js</span>
+              <span class="tag tag--sky">React Native</span>
+              <span class="tag tag--sky">Laravel</span>
+              <span class="tag tag--sky">Golang</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Redis Queues</span>
+              <span class="tag">RabbitMQ</span>
+              <span class="tag">AI Rudder Integration</span>
+            </div>
+          </article>
+
+          <article class="exp-item">
+            <div class="item-head">
+              <h3 class="item-title">Freelance Full Stack Developer</h3>
+              <span class="item-period">2026 - Present</span>
+            </div>
+            <div class="item-org-row">
+              <span class="item-org">Independent Client Engagements</span>
+              <span class="item-loc">Jakarta &amp; Makassar, Indonesia (Remote)</span>
+            </div>
+            <ul class="cv-list">
+              <li>Design, build, and deploy custom web applications, cross-platform mobile apps, and internal operational dashboards for client teams from schema design through production release.</li>
+            </ul>
+            <div class="tags" aria-label="Technologies used in freelance work">
+              <span class="tag">Next.js</span>
+              <span class="tag">React.js</span>
+              <span class="tag">React Native</span>
+              <span class="tag">Laravel</span>
+              <span class="tag">Supabase</span>
+              <span class="tag">Firebase</span>
+            </div>
+          </article>
+
+          <article class="exp-item">
+            <div class="item-head">
+              <h3 class="item-title">Front-End &amp; Mobile Developer</h3>
+              <span class="item-period">Apr 2022 - Dec 2022</span>
+            </div>
+            <div class="item-org-row">
+              <span class="item-org">PT Tekindo Solusi Indonesia</span>
+              <span class="item-loc">Jakarta, Indonesia</span>
+            </div>
+            <ul class="cv-list">
+              <li>Developed responsive e-commerce storefronts, admin dashboards, and cross-platform mobile applications using React.js and React Native.</li>
+              <li>Managed client-side state across multi-step shopping, bidding, and submission flows with Redux and React Context API.</li>
+              <li>Built reusable UI component libraries across functional and class-based React codebases and worked directly with UI/UX designers to translate Figma prototypes into production interfaces.</li>
+            </ul>
+            <p class="delivered-strip">
+              <span class="delivered-label">Key systems delivered:</span>
+              Tokodapur (E-Commerce Storefront, Live Product Auction &amp; Mobile App) · Degadai (Online Pawnshop Web &amp; Admin Application)
+            </p>
+            <div class="tags" aria-label="Technologies used at PT Tekindo Solusi Indonesia">
+              <span class="tag">React.js</span>
+              <span class="tag">React Native</span>
+              <span class="tag">Redux</span>
+              <span class="tag">Context API</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Tailwind CSS</span>
+            </div>
+          </article>
+        </div>
+
+        <p class="internships-subhead">Early Career &amp; Technical Internships</p>
+        <div class="internship-grid">
+          <article class="internship-card">
+            <div class="item-head">
+              <h3 class="item-title">IT Intern</h3>
+              <span class="item-period">Jan 2022 - Apr 2022</span>
+            </div>
+            <div class="item-org-row">
+              <span class="item-org">PT iPajak</span>
+              <span class="item-loc">Makassar, Indonesia</span>
+            </div>
+            <ul class="cv-list">
+              <li>Supported workstation, PC, and printer hardware troubleshooting across office operations.</li>
+              <li>Prepared, verified, and filed client tax reports and supporting records.</li>
+            </ul>
+          </article>
+
+          <article class="internship-card">
+            <div class="item-head">
+              <h3 class="item-title">IT Intern</h3>
+              <span class="item-period">Aug 2020 - Nov 2020</span>
+            </div>
+            <div class="item-org-row">
+              <span class="item-org">PT Bhanda Ghara Reksa</span>
+              <span class="item-loc">Makassar, Indonesia</span>
+            </div>
+            <ul class="cv-list">
+              <li>Diagnosed and resolved technical issues across office hardware devices to maintain daily operational uptime.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects" class="cv-section" aria-labelledby="heading-projects">
+        <div class="section-head">
+          <h2 id="heading-projects" class="section-title">Selected Projects</h2>
+          <span class="section-note">9 production builds · 70+ public GitHub repositories</span>
+        </div>
+
+        <div class="flagship-stack">
+          <article class="project-featured">
+            <div class="project-meta-row">
+              <h3 class="item-title">OmniCare Customer Service Platform</h3>
+              <span class="project-role">Full Stack Web Development · Multi-Tenant Web App</span>
+            </div>
+            <p class="project-desc">
+              Centralized multi-tenant customer operations platform used by regional support teams to handle omnichannel inquiries across shared email inboxes, live chat, call center queues, mobile app review replies, and end-to-end ticket workflows.
+            </p>
+            <div class="tags">
+              <span class="tag tag--sky">React.js</span>
+              <span class="tag tag--sky">Next.js</span>
+              <span class="tag tag--sky">Laravel</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Redis</span>
+            </div>
+          </article>
+
+          <article class="project-featured">
+            <div class="project-meta-row">
+              <h3 class="item-title">Desk &amp; Field Debt Collection Suite</h3>
+              <span class="project-role">Full Stack &amp; Mobile Development · Web &amp; React Native</span>
+            </div>
+            <p class="project-desc">
+              Two-part fintech collection suite combining an internal desk-collection management portal with a field-collection web and mobile application. Automates agent task distribution and multi-channel borrower outreach via SMS, WhatsApp, and AI Rudder robot calls.
+            </p>
+            <div class="tags">
+              <span class="tag tag--sky">React.js</span>
+              <span class="tag tag--sky">React Native</span>
+              <span class="tag tag--sky">Laravel</span>
+              <span class="tag">Redis</span>
+              <span class="tag">RabbitMQ</span>
+            </div>
+          </article>
+
+          <article class="project-featured">
+            <div class="project-meta-row">
+              <h3 class="item-title">Warehouse Management System (WMS)</h3>
+              <span class="project-role">Full Stack Web Development · Supply Chain Web Platform</span>
+            </div>
+            <p class="project-desc">
+              Inventory and supply-chain platform for monitoring multi-item warehouse stock levels, recording inbound and outbound stock transactions, and tracking operational fulfillment KPIs.
+            </p>
+            <div class="tags">
+              <span class="tag tag--sky">React.js</span>
+              <span class="tag tag--sky">Laravel</span>
+              <span class="tag">MySQL</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="project-ledger">
+          <article class="project-compact">
+            <div>
+              <div class="project-meta-row">
+                <h3 class="item-title">Singa Marketing Automation</h3>
+                <span class="project-role">Web · Full Stack</span>
+              </div>
+              <p class="project-desc">
+                Marketing automation and telemarketing campaign manager running targeted promotional offers for returning borrowers and new customer acquisition.
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">React.js</span>
+              <span class="tag">Laravel</span>
+              <span class="tag">PostgreSQL</span>
+            </div>
+          </article>
+
+          <article class="project-compact">
+            <div>
+              <div class="project-meta-row">
+                <h3 class="item-title">Singa.id Corporate &amp; CMS</h3>
+                <span class="project-role">Web · Frontend &amp; CMS</span>
+              </div>
+              <p class="project-desc">
+                Public corporate website and content platform featuring product pages, blog publishing, career listings, and interactive FAQ modules.
+              </p>
+              <div class="project-link-row">
+                <a class="inline-action-link" href="https://singa.id">Visit singa.id</a>
+              </div>
+            </div>
+            <div class="tags">
+              <span class="tag">Next.js</span>
+              <span class="tag">React.js</span>
+              <span class="tag">Tailwind CSS</span>
+            </div>
+          </article>
+
+          <article class="project-compact">
+            <div>
+              <div class="project-meta-row">
+                <h3 class="item-title">MyMoneyManage</h3>
+                <span class="project-role">iOS, Android &amp; Web</span>
+              </div>
+              <p class="project-desc">
+                Cross-platform personal finance tracker for logging daily expenses, categorizing spending, and monitoring monthly budgets across mobile and web.
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">React Native</span>
+              <span class="tag">Swift</span>
+              <span class="tag">React.js</span>
+              <span class="tag">Firebase</span>
+            </div>
+          </article>
+
+          <article class="project-compact">
+            <div>
+              <div class="project-meta-row">
+                <h3 class="item-title">Tokodapur Ecosystem</h3>
+                <span class="project-role">Web &amp; Mobile</span>
+              </div>
+              <p class="project-desc">
+                Kitchenware e-commerce storefront integrated with live product auctions, item bidding views, community forum pages, and a React Native shopping app.
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">React.js</span>
+              <span class="tag">React Native</span>
+              <span class="tag">Redux</span>
+            </div>
+          </article>
+
+          <article class="project-compact">
+            <div>
+              <div class="project-meta-row">
+                <h3 class="item-title">Mutu Sekolah</h3>
+                <span class="project-role">Web · Full Stack</span>
+              </div>
+              <p class="project-desc">
+                School quality assurance portal enabling educational institutions to evaluate quality indicators, record assessment scores, and export reports.
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">Laravel</span>
+              <span class="tag">PHP</span>
+              <span class="tag">MySQL</span>
+            </div>
+          </article>
+
+          <article class="project-compact">
+            <div>
+              <div class="project-meta-row">
+                <h3 class="item-title">Degadai Admin Platform</h3>
+                <span class="project-role">Web · Frontend</span>
+              </div>
+              <p class="project-desc">
+                Pawnshop management dashboard for reviewing online appraisal submissions, managing branch records, and tracking customer transactions.
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">React.js</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills" class="cv-section" aria-labelledby="heading-skills">
+        <div class="section-head">
+          <h2 id="heading-skills" class="section-title">Technical Skills</h2>
+          <span class="section-note">Grouped by stack layer</span>
+        </div>
+
+        <dl class="skills-matrix">
+          <div class="skill-row">
+            <dt class="skill-cat">Programming Languages</dt>
+            <dd class="skill-items">
+              <span class="tag tag--sky">JavaScript (ES6+)</span>
+              <span class="tag tag--sky">TypeScript</span>
+              <span class="tag tag--sky">PHP</span>
+              <span class="tag tag--sky">Go (Golang)</span>
+              <span class="tag">SQL</span>
+              <span class="tag">Swift (Beginner)</span>
+            </dd>
+          </div>
+
+          <div class="skill-row">
+            <dt class="skill-cat">Frontend Development</dt>
+            <dd class="skill-items">
+              <span class="tag">React.js</span>
+              <span class="tag">Next.js</span>
+              <span class="tag">Redux</span>
+              <span class="tag">Context API</span>
+              <span class="tag">Tailwind CSS</span>
+              <span class="tag">Bootstrap</span>
+              <span class="tag">jQuery</span>
+            </dd>
+          </div>
+
+          <div class="skill-row">
+            <dt class="skill-cat">Mobile Development</dt>
+            <dd class="skill-items">
+              <span class="tag">React Native</span>
+              <span class="tag">Swift</span>
+              <span class="tag">Android Studio</span>
+            </dd>
+          </div>
+
+          <div class="skill-row">
+            <dt class="skill-cat">Backend &amp; Messaging</dt>
+            <dd class="skill-items">
+              <span class="tag">Laravel</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">Gin (Go)</span>
+              <span class="tag">RESTful APIs</span>
+              <span class="tag">RabbitMQ</span>
+              <span class="tag">Redis Queues</span>
+            </dd>
+          </div>
+
+          <div class="skill-row">
+            <dt class="skill-cat">Databases &amp; BaaS</dt>
+            <dd class="skill-items">
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Redis</span>
+              <span class="tag">Firebase</span>
+              <span class="tag">Supabase</span>
+            </dd>
+          </div>
+
+          <div class="skill-row">
+            <dt class="skill-cat">Cloud, DevOps &amp; Tooling</dt>
+            <dd class="skill-items">
+              <span class="tag">Google Cloud Platform</span>
+              <span class="tag">Alibaba Cloud</span>
+              <span class="tag">Linux</span>
+              <span class="tag">Jenkins</span>
+              <span class="tag">Grafana</span>
+              <span class="tag">Prometheus</span>
+              <span class="tag">Git &amp; GitHub</span>
+              <span class="tag">GitLab</span>
+              <span class="tag">Postman</span>
+              <span class="tag">Jira</span>
+              <span class="tag">VS Code</span>
+              <span class="tag">Claude / ChatGPT / Copilot</span>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <div class="bottom-split">
+        <section id="education" aria-labelledby="heading-education">
+          <div class="section-head">
+            <h2 id="heading-education" class="section-title">Education</h2>
+          </div>
+
+          <article class="edu-card">
+            <div class="item-head">
+              <h3 class="item-title">Politeknik LP3I Makassar</h3>
+              <span class="item-period">2018 - 2021</span>
+            </div>
+            <p class="item-org">Diploma in Informatics Management (Management Informatics)</p>
+            <span class="gpa-badge">GPA: 3.84 / 4.00</span>
+            <ul class="cv-list">
+              <li>Active participant in campus and regional technology communities and programming workshops.</li>
+              <li>Mentored junior students in software development projects and programming coursework.</li>
+              <li>Earned developer certifications through academic and external training programs.</li>
+            </ul>
+          </article>
+
+          <article class="edu-card">
+            <div class="item-head">
+              <h3 class="item-title">SMK Negeri 1 Gowa</h3>
+              <span class="item-period">2015 - 2018</span>
+            </div>
+            <p class="item-org">Vocational High School · Accounting</p>
+          </article>
+        </section>
+
+        <div class="bottom-col">
+          <section id="competencies" aria-labelledby="heading-competencies">
+            <div class="section-head">
+              <h2 id="heading-competencies" class="section-title">Development Competencies</h2>
+            </div>
+            <ul class="competency-grid">
+              <li class="tag">Full Stack Development</li>
+              <li class="tag">System Analysis</li>
+              <li class="tag">Database Structure &amp; Modeling</li>
+              <li class="tag">RESTful API Design</li>
+              <li class="tag">MVC Architecture</li>
+              <li class="tag">Modular Architecture</li>
+              <li class="tag">Object-Oriented Programming</li>
+              <li class="tag">SOLID Principles</li>
+              <li class="tag">RBAC &amp; Authentication</li>
+              <li class="tag">AI &amp; Workflow Automation</li>
+              <li class="tag">Debugging &amp; Maintenance</li>
+              <li class="tag">Production Deployment</li>
+              <li class="tag">Scrum &amp; Agile Workflow</li>
+            </ul>
+          </section>
+
+          <section id="languages" aria-labelledby="heading-languages">
+            <div class="section-head">
+              <h2 id="heading-languages" class="section-title">Languages</h2>
+            </div>
+            <ul class="lang-list">
+              <li class="lang-card">
+                <span class="lang-name">Indonesian</span>
+                <span class="lang-level">Professional / Native</span>
+              </li>
+              <li class="lang-card">
+                <span class="lang-name">English</span>
+                <span class="lang-level">Fluent Working Proficiency</span>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="cv-footer">
+    <span>Interactive 3D portfolio &amp; live project gallery: <strong>https://fawwazbayureksa.xyz</strong></span>
+    <div class="footer-actions">
+      <a class="btn" href="#top">Back to Top</a>
+      <a class="btn" href="./">Open 3D Portfolio</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeLabel = document.getElementById('theme-label');
+      var printBtn = document.getElementById('print-btn');
+      var storageKey = 'fawwaz-cv-reading-theme';
+
+      function applyTheme(theme) {
+        var isDark = theme === 'dark';
+        root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        if (themeBtn) {
+          themeBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        }
+        if (themeLabel) {
+          themeLabel.textContent = isDark ? 'Paper Theme' : 'Dark Theme';
+        }
+      }
+
+      try {
+        var saved = window.localStorage.getItem(storageKey);
+        if (saved === 'dark' || saved === 'light') {
+          applyTheme(saved);
+        }
+      } catch (e) {
+        /* Ignore storage restrictions in private browsing */
+      }
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          applyTheme(next);
+          try {
+            window.localStorage.setItem(storageKey, next);
+          } catch (e) {
+            /* Ignore storage restrictions */
+          }
+        });
+      }
+
+      if (printBtn) {
+        printBtn.addEventListener('click', function () {
+          window.print();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
