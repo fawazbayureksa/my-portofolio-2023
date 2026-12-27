@@ -20,6 +20,7 @@ export default function WorldCanvas({
   selectedLocation,
   onSelectLocation,
   motionPaused = false,
+  theme = 'day',
   onReady,
 }) {
   const containerRef = useRef(null);
@@ -29,6 +30,9 @@ export default function WorldCanvas({
   motionPausedRef.current = motionPaused;
   const onSelectRef = useRef(onSelectLocation);
   onSelectRef.current = onSelectLocation;
+  const themeRef = useRef(theme);
+  themeRef.current = theme;
+  const applyThemeRef = useRef(null);
   const onReadyRef = useRef(onReady);
   onReadyRef.current = onReady;
 
@@ -75,7 +79,7 @@ export default function WorldCanvas({
       200
     );
 
-    const env = setupEnvironment(scene, renderer);
+    const env = setupEnvironment(scene, renderer, themeRef.current);
     const island = createFloatingIsland();
     const sky = createSkyElements();
     const buildings = createInteractiveBuildings(WORLD_LOCATIONS);
@@ -83,6 +87,30 @@ export default function WorldCanvas({
     const interactiveTargets = Array.from(buildings.interactiveGroups.values());
 
     scene.add(island.group, sky.group, buildings.group);
+
+    // Swaps lighting, sky, and practical-light glow between day and night.
+    applyThemeRef.current = (t) => {
+      const night = t === 'night';
+      env.setTheme(t);
+      sky.setNight(night);
+      [buildings.group, island.group].forEach((g) =>
+        g.traverse((o) => {
+          const m = o.material;
+          if (!o.isMesh || !m || !m.emissive || m.transparent) return;
+          if (m.emissive.getHex() === 0) return;
+          if (o.userData.dayGlow === undefined) {
+            o.userData.dayGlow = o.userData.baseEmissiveIntensity ?? m.emissiveIntensity;
+          }
+          const v = o.userData.dayGlow * (night ? 2.6 : 1);
+          if (o.userData.baseEmissiveIntensity !== undefined) {
+            o.userData.baseEmissiveIntensity = v;
+          } else {
+            m.emissiveIntensity = v;
+          }
+        })
+      );
+    };
+    applyThemeRef.current(themeRef.current);
 
     const cameraRig = createCameraRig(camera, renderer.domElement, OVERVIEW_CAMERA);
     rigRef.current = cameraRig;
@@ -207,6 +235,7 @@ export default function WorldCanvas({
     animate();
 
     return () => {
+      applyThemeRef.current = null;
       cancelAnimationFrame(rafId);
       renderer.domElement.removeEventListener('pointermove', handlePointerMove);
       renderer.domElement.removeEventListener('pointerdown', handlePointerDown);
@@ -224,6 +253,10 @@ export default function WorldCanvas({
     };
   }, [webglSupported]);
 
+  useEffect(() => {
+    applyThemeRef.current?.(theme);
+  }, [theme]);
+
   if (!webglSupported) {
     return (
       <div
@@ -231,13 +264,13 @@ export default function WorldCanvas({
         style={{ position: 'relative', minHeight: '100vh', zIndex: 1 }}
       >
         <div className="wui-loader-card" style={{ maxWidth: 440 }}>
-          <p className="wui-kicker justify-content-center mb-1" style={{ color: '#15659e' }}>
+          <p className="wui-kicker justify-content-center mb-1" style={{ color: 'var(--wui-sky)' }}>
             2D Fallback Mode
           </p>
           <p className="wui-heading" style={{ fontSize: '1.3rem', fontWeight: 700, marginBottom: 8 }}>
             3D island unavailable in this browser
           </p>
-          <p style={{ fontSize: '0.88rem', color: '#5e4736', margin: 0 }}>
+          <p style={{ fontSize: '0.88rem', color: 'var(--wui-ink-muted)', margin: 0 }}>
             WebGL is disabled or unsupported here. Select any stop in the navigation bar below to read all portfolio sections, or open the printable CV from the top card.
           </p>
         </div>

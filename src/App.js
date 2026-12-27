@@ -11,7 +11,20 @@ function getInitialReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+// Day runs 06:00 to 17:59 in the visitor's local time; night covers the rest.
+function getTimeTheme() {
+  const hour = new Date().getHours();
+  return hour >= 6 && hour < 18 ? 'day' : 'night';
+}
+
 function App() {
+  const [autoTheme] = useState(getTimeTheme);
+  const [themeOverride, setThemeOverride] = useState(null);
+  const theme = themeOverride ?? autoTheme;
+  const handleToggleTheme = useCallback(() => {
+    setThemeOverride(theme === 'night' ? 'day' : 'night');
+  }, [theme]);
+
   const [selectedLocation, setSelectedLocation] = useState(null);
   const [isReady, setIsReady] = useState(false);
   const [motionPaused, setMotionPaused] = useState(getInitialReducedMotion);
@@ -51,12 +64,16 @@ function App() {
   }, [handleOverview, handlePrev, handleNext]);
 
   return (
-    <div className="wui-root position-relative w-100 vh-100 overflow-hidden">
+    <div
+      className="wui-root position-relative w-100 vh-100 overflow-hidden"
+      data-theme={theme}
+    >
       <main className="position-relative w-100 h-100" aria-label="Interactive 3D portfolio world">
         <WorldCanvas
           selectedLocation={selectedLocation}
           onSelectLocation={setSelectedLocation}
           motionPaused={motionPaused}
+          theme={theme}
           onReady={() => setIsReady(true)}
         />
       </main>
@@ -68,6 +85,8 @@ function App() {
         onNext={handleNext}
         motionPaused={motionPaused}
         onToggleMotion={handleToggleMotion}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
         isReady={isReady}
       />
     </div>

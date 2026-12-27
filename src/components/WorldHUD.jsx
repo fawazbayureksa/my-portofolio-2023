@@ -30,8 +30,24 @@ export default function WorldHUD({
   onNext,
   motionPaused,
   onToggleMotion,
+  theme = 'day',
+  onToggleTheme,
   isReady,
 }) {
+  const isNight = theme === 'night';
+  const themeLabel = isNight ? 'Switch to day mode' : 'Switch to night mode';
+  const themeButton = (
+    <button
+      type="button"
+      className="wui-btn wui-btn-icon"
+      onClick={onToggleTheme}
+      aria-pressed={isNight}
+      aria-label={themeLabel}
+      title={themeLabel}
+    >
+      <i className={`fas ${isNight ? 'fa-sun' : 'fa-moon'}`} aria-hidden="true" />
+    </button>
+  );
   const activeIndex = selectedLocation
     ? WORLD_LOCATIONS.findIndex((l) => l.id === selectedLocation.id)
     : -1;
@@ -51,7 +67,7 @@ export default function WorldHUD({
             <p className="wui-heading" style={{ fontSize: '1.3rem', fontWeight: 700, margin: 0 }}>
               Fawwaz Bayureksa
             </p>
-            <p style={{ fontSize: '0.86rem', color: '#5e4736', margin: '6px 0 0', fontWeight: 600 }}>
+            <p style={{ fontSize: '0.86rem', color: 'var(--wui-ink-muted)', margin: '6px 0 0', fontWeight: 600 }}>
               Loading 3D island scene...
             </p>
             <div className="wui-loader-bar">
@@ -74,16 +90,19 @@ export default function WorldHUD({
               </div>
             </div>
 
-            <button
-              type="button"
-              className="wui-btn wui-btn-icon"
-              onClick={onToggleMotion}
-              aria-pressed={motionPaused}
-              aria-label={motionPaused ? 'Resume island animation' : 'Pause island animation'}
-              title={motionPaused ? 'Resume animation' : 'Pause animation'}
-            >
-              <i className={`fas ${motionPaused ? 'fa-play' : 'fa-pause'}`} aria-hidden="true" />
-            </button>
+            <div style={{ display: 'flex', gap: 6 }}>
+              {themeButton}
+              <button
+                type="button"
+                className="wui-btn wui-btn-icon"
+                onClick={onToggleMotion}
+                aria-pressed={motionPaused}
+                aria-label={motionPaused ? 'Resume island animation' : 'Pause island animation'}
+                title={motionPaused ? 'Resume animation' : 'Pause animation'}
+              >
+                <i className={`fas ${motionPaused ? 'fa-play' : 'fa-pause'}`} aria-hidden="true" />
+              </button>
+            </div>
           </div>
 
           <p className="wui-hero-intro">
@@ -123,7 +142,7 @@ export default function WorldHUD({
           </div>
           <div style={{ lineHeight: 1.15 }}>
             <h1 className="wui-hero-name wui-hero-name--compact">Fawwaz Bayureksa</h1>
-            <span style={{ fontSize: '0.76rem', fontWeight: 700, color: '#15659e' }}>
+            <span style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--wui-sky)' }}>
               {selectedLocation.name}
             </span>
           </div>
@@ -135,6 +154,7 @@ export default function WorldHUD({
           >
             Overview
           </button>
+          {themeButton}
           <button
             type="button"
             className="wui-btn wui-btn-icon"

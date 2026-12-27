@@ -18,7 +18,7 @@ function ProfileView() {
             height: 58,
             borderRadius: '50%',
             objectFit: 'cover',
-            border: '2.5px solid #b8730e',
+            border: '2.5px solid var(--wui-orange-border)',
             flexShrink: 0,
           }}
         />
@@ -26,8 +26,8 @@ function ProfileView() {
           <div className="wui-heading" style={{ fontSize: '1.08rem', fontWeight: 700 }}>
             {profile.name}
           </div>
-          <div style={{ fontSize: '0.82rem', color: '#5e4736', fontWeight: 600 }}>
-            <i className="fas fa-map-marker-alt mr-1" style={{ color: '#b84a27' }} aria-hidden="true" />
+          <div style={{ fontSize: '0.82rem', color: 'var(--wui-ink-muted)', fontWeight: 600 }}>
+            <i className="fas fa-map-marker-alt mr-1" style={{ color: 'var(--wui-terracotta)' }} aria-hidden="true" />
             {profile.location}
           </div>
         </div>
@@ -41,7 +41,7 @@ function ProfileView() {
         ))}
       </div>
 
-      <p style={{ fontSize: '0.88rem', color: '#2d2016', lineHeight: 1.58, margin: 0 }}>
+      <p style={{ fontSize: '0.88rem', color: 'var(--wui-ink)', lineHeight: 1.58, margin: 0 }}>
         {profile.bio}
       </p>
 
@@ -100,7 +100,7 @@ function ExperienceView() {
               marginBottom: 4,
             }}
           >
-            <span className="wui-kicker" style={{ color: '#b84a27' }}>
+            <span className="wui-kicker" style={{ color: 'var(--wui-terracotta)' }}>
               <i className="fas fa-calendar-alt" aria-hidden="true" />
               {item.period}
             </span>
@@ -109,7 +109,7 @@ function ExperienceView() {
           <h3 className="wui-heading" style={{ fontSize: '1.02rem', fontWeight: 700, margin: 0 }}>
             {item.position}
           </h3>
-          <div style={{ fontSize: '0.83rem', fontWeight: 700, color: '#5e4736', marginBottom: 8 }}>
+          <div style={{ fontSize: '0.83rem', fontWeight: 700, color: 'var(--wui-ink-muted)', marginBottom: 8 }}>
             {item.company}
           </div>
           <ul
@@ -117,7 +117,7 @@ function ExperienceView() {
               margin: '0 0 10px',
               paddingLeft: 18,
               fontSize: '0.85rem',
-              color: '#2d2016',
+              color: 'var(--wui-ink)',
               lineHeight: 1.5,
             }}
           >
@@ -147,7 +147,7 @@ function ProjectsView() {
   if (!projects || projects.length === 0) {
     return (
       <div className="wui-card">
-        <p style={{ fontSize: '0.86rem', color: '#5e4736', margin: 0 }}>
+        <p style={{ fontSize: '0.86rem', color: 'var(--wui-ink-muted)', margin: 0 }}>
           No project entries are listed yet. Check GitHub in the Contact section for public repositories.
         </p>
       </div>
@@ -251,7 +251,7 @@ function ProjectsView() {
                 gap: 8,
               }}
             >
-              <span style={{ fontSize: '0.79rem', fontWeight: 600, color: '#5e4736' }}>
+              <span style={{ fontSize: '0.79rem', fontWeight: 600, color: 'var(--wui-ink-muted)' }}>
                 {currentShot.title} ({shotIdx + 1}/{project.gallery.length})
               </span>
               {project.gallery.length > 1 && (
@@ -280,12 +280,12 @@ function ProjectsView() {
           )}
         </div>
 
-        <p style={{ fontSize: '0.86rem', color: '#2d2016', lineHeight: 1.55, margin: '0 0 8px' }}>
+        <p style={{ fontSize: '0.86rem', color: 'var(--wui-ink)', lineHeight: 1.55, margin: '0 0 8px' }}>
           {project.overview}
         </p>
 
-        <div style={{ fontSize: '0.82rem', color: '#5e4736', marginBottom: 9 }}>
-          <strong style={{ color: '#2d2016' }}>Role:</strong> {project.contribution}
+        <div style={{ fontSize: '0.82rem', color: 'var(--wui-ink-muted)', marginBottom: 9 }}>
+          <strong style={{ color: 'var(--wui-ink)' }}>Role:</strong> {project.contribution}
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
@@ -313,7 +313,7 @@ function SkillsView() {
     <div className="wui-stack">
       {PORTFOLIO_DATA.skills.map((group) => (
         <section key={group.category} className="wui-card">
-          <h3 className="wui-kicker" style={{ color: '#1e6032', margin: '0 0 8px' }}>
+          <h3 className="wui-kicker" style={{ color: 'var(--wui-grass)', margin: '0 0 8px' }}>
             <i className={SKILL_ICONS[group.category] || 'fas fa-layer-group'} aria-hidden="true" />
             {group.category}
           </h3>
@@ -336,20 +336,20 @@ function EducationView() {
     <div className="wui-stack">
       {items.map((edu) => (
         <article key={edu.institution} className="wui-card">
-          <div className="wui-kicker" style={{ color: '#b84a27', marginBottom: 3 }}>
+          <div className="wui-kicker" style={{ color: 'var(--wui-terracotta)', marginBottom: 3 }}>
             <i className="fas fa-graduation-cap" aria-hidden="true" />
             {edu.period}
           </div>
           <h3 className="wui-heading" style={{ fontSize: '1.02rem', fontWeight: 700, margin: 0 }}>
             {edu.institution}
           </h3>
-          <div style={{ fontSize: '0.86rem', fontWeight: 600, color: '#5e4736', marginTop: 2 }}>
+          <div style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--wui-ink-muted)', marginTop: 2 }}>
             {edu.degree}
           </div>
         </article>
       ))}
-      <p style={{ fontSize: '0.82rem', color: '#5e4736', margin: '2px 0 0', fontWeight: 600 }}>
-        <i className="fas fa-award mr-1" style={{ color: '#b8730e' }} aria-hidden="true" />
+      <p style={{ fontSize: '0.82rem', color: 'var(--wui-ink-muted)', margin: '2px 0 0', fontWeight: 600 }}>
+        <i className="fas fa-award mr-1" style={{ color: 'var(--wui-orange-border)' }} aria-hidden="true" />
         {certificationsNote}
       </p>
     </div>
@@ -360,7 +360,7 @@ function ContactView() {
   const { summary, links } = PORTFOLIO_DATA.contact;
   return (
     <div className="wui-stack">
-      <p style={{ fontSize: '0.87rem', color: '#2d2016', lineHeight: 1.55, margin: 0 }}>
+      <p style={{ fontSize: '0.87rem', color: 'var(--wui-ink)', lineHeight: 1.55, margin: 0 }}>
         {summary}
       </p>
 
@@ -374,10 +374,10 @@ function ContactView() {
             className="wui-link-card"
           >
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9, fontWeight: 700, fontSize: '0.88rem' }}>
-              <i className={link.icon} style={{ color: '#15659e', width: 16, textAlign: 'center' }} aria-hidden="true" />
+              <i className={link.icon} style={{ color: 'var(--wui-sky)', width: 16, textAlign: 'center' }} aria-hidden="true" />
               {link.label}
             </span>
-            <span style={{ fontSize: '0.82rem', fontWeight: 600, color: '#5e4736' }}>
+            <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--wui-ink-muted)' }}>
               {link.value}
             </span>
           </a>
@@ -480,7 +480,7 @@ export default function PortfolioPanel({
         {SectionView ? (
           <SectionView />
         ) : (
-          <p style={{ fontSize: '0.88rem', color: '#2d2016', margin: 0 }}>
+          <p style={{ fontSize: '0.88rem', color: 'var(--wui-ink)', margin: 0 }}>
             {location.placeholderBody}
           </p>
         )}

@@ -675,3 +675,51 @@ a.wui-tag {
     justify-content: flex-start;
   }
 }
+
+/* Night theme: midnight slate surfaces with lantern-orange accent. Text pairs checked >= 4.5:1. */
+.wui-root[data-theme='night'] {
+  --wui-ivory: #1c2340;
+  --wui-parchment: #252d50;
+  --wui-sand: #2f3860;
+  --wui-border: #3d4875;
+  --wui-border-strong: #8794c8;
+  --wui-ink: #eef1ff;
+  --wui-ink-muted: #b4bddf;
+  --wui-timber: #0e1328;
+  --wui-timber-mid: #1d2548;
+  --wui-timber-light: #c9d1f0;
+  --wui-sky: #8cc8f5;
+  --wui-sky-soft: #1a3550;
+  --wui-grass: #8fe0a4;
+  --wui-grass-soft: #173a2a;
+  --wui-terracotta: #ff9d80;
+  --wui-shadow-hud: 0 10px 28px rgba(0, 0, 0, 0.45), 0 2px 0 rgba(0, 0, 0, 0.4);
+  --wui-shadow-nav: 0 10px 26px rgba(0, 0, 0, 0.55);
+}
+
+/* Orange surfaces keep dark text in both themes. */
+.wui-root[data-theme='night'] .wui-btn-primary,
+.wui-root[data-theme='night'] .wui-btn-primary:hover:not(:disabled),
+.wui-root[data-theme='night'] .wui-tab-btn--active,
+.wui-root[data-theme='night'] .wui-nav-btn--active,
+.wui-root[data-theme='night'] .wui-nav-btn--active:hover:not(:disabled) {
+  color: #2d2016;
+}
+
+.wui-root[data-theme='night'] .wui-btn-timber,
+.wui-root[data-theme='night'] .wui-btn-timber:hover:not(:disabled),
+.wui-root[data-theme='night'] .wui-nav-btn {
+  color: #eef1ff;
+}
+
+.wui-root[data-theme='night'] .wui-nav-btn--active {
+  color: #2d2016;
+}
+
+.wui-root[data-theme='night'] .wui-loader {
+  background: linear-gradient(180deg, #050b24 0%, #16264f 62%, #3b3f78 100%);
+}
+
+.wui-root[data-theme='night'] .wui-brand-crest {
+  border-color: #4b7fae;
+}

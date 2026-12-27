@@ -390,8 +390,54 @@ export function createSkyElements() {
   const particles = createAmbientParticles(40);
   group.add(particles.points);
 
+  // Night-only stars and moon (fog disabled so they stay crisp at distance)
+  const starCount = 260;
+  const starPos = new Float32Array(starCount * 3);
+  const starRng = mulberry32(4242);
+  for (let i = 0; i < starCount; i++) {
+    const theta = starRng() * Math.PI * 2;
+    const phi = Math.acos(0.08 + starRng() * 0.9);
+    const r = 95;
+    starPos[i * 3] = Math.sin(phi) * Math.cos(theta) * r;
+    starPos[i * 3 + 1] = Math.cos(phi) * r;
+    starPos[i * 3 + 2] = Math.sin(phi) * Math.sin(theta) * r - 20;
+  }
+  const starGeo = new THREE.BufferGeometry();
+  starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+  const starMat = new THREE.PointsMaterial({
+    color: '#f1f5ff',
+    size: 0.9,
+    sizeAttenuation: true,
+    fog: false,
+    transparent: true,
+    opacity: 0.9,
+    depthWrite: false,
+  });
+  const stars = new THREE.Points(starGeo, starMat);
+  const moonMat = new THREE.MeshBasicMaterial({ color: '#f4f1de', fog: false });
+  const moon = new THREE.Mesh(new THREE.IcosahedronGeometry(4.2, 2), moonMat);
+  moon.position.set(-38, 34, -70);
+  stars.visible = false;
+  moon.visible = false;
+  group.add(stars, moon);
+
+  const cloudDay = new THREE.Color('#ffffff');
+  const cloudNight = new THREE.Color('#6d7aa8');
+
   return {
     group,
+    setNight(night) {
+      stars.visible = night;
+      moon.visible = night;
+      clouds.forEach((c) => {
+        c.mesh.material.color.copy(night ? cloudNight : cloudDay);
+        c.mesh.material.emissive.set(night ? '#1b2548' : '#cfeafa');
+        c.mesh.material.emissiveIntensity = night ? 0.25 : 0.15;
+      });
+      particles.points.material.color.set(night ? '#fde047' : '#fef9c3');
+      particles.points.material.size = night ? 0.2 : 0.13;
+      particles.points.material.opacity = night ? 0.95 : 0.72;
+    },
     animate(elapsed, dt = 0.016) {
       clouds.forEach((c) => {
         c.mesh.position.x += c.speed * dt;
@@ -436,6 +482,10 @@ export function createSkyElements() {
       });
       particles.points.geometry.dispose();
       particles.points.material.dispose();
+      starGeo.dispose();
+      starMat.dispose();
+      moon.geometry.dispose();
+      moonMat.dispose();
     },
   };
 }
