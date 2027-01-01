@@ -78,6 +78,7 @@ a[href] {
 
 .focus-ribbon :focus-visible,
 .project-card--green :focus-visible,
+.showcase-card--article :focus-visible,
 .retro-panel--green :focus-visible,
 .contact-banner :focus-visible {
   outline-color: #FFF8EE;
@@ -1129,6 +1130,201 @@ a.meta-pill:hover {
   background-color: var(--bg-surface);
 }
 
+/* Showcase: Node Packages, Medium Writing & More */
+.showcase-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.showcase-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.showcase-group-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 2px dashed rgba(35, 27, 21, 0.35);
+}
+
+.showcase-group-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+
+.showcase-count {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.showcase-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background-color: var(--bg-surface);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.showcase-card:hover {
+  transform: translate(-2px, -2px);
+}
+
+.showcase-card--package {
+  box-shadow: var(--shadow-green);
+}
+
+.showcase-card--article {
+  background-color: var(--accent-green);
+  color: var(--accent-green-ink);
+}
+
+.showcase-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.showcase-kind {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.88;
+}
+
+.showcase-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  background-color: var(--bg-canvas);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem;
+}
+
+.showcase-meta {
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+.showcase-card-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.22rem;
+  line-height: 1.22;
+  margin: 0;
+}
+
+.showcase-card-desc {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin: 0;
+  flex-grow: 1;
+  color: var(--ink-muted);
+}
+
+.showcase-card--article .showcase-card-desc {
+  color: var(--accent-green-ink);
+  opacity: 0.94;
+}
+
+.npm-install-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  background-color: var(--ink);
+  color: var(--bg-surface);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.npm-install-code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--bg-surface);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.npm-copy-btn {
+  flex-shrink: 0;
+  min-height: 30px;
+  padding: 2px 10px;
+  background-color: var(--bg-surface);
+  color: var(--ink);
+  border: 2px solid var(--bg-surface);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.npm-copy-btn:hover {
+  background-color: var(--bg-canvas);
+}
+
+.showcase-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.showcase-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  background-color: var(--bg-canvas);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-sm);
+}
+
+.showcase-tag--light {
+  background-color: rgba(244, 235, 217, 0.16);
+  color: var(--accent-green-ink);
+  border-color: rgba(244, 235, 217, 0.55);
+}
+
+.showcase-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding-top: 0.75rem;
+  border-top: 2px dashed currentColor;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 960px) {
   .hero-grid,
@@ -1166,7 +1362,8 @@ a.meta-pill:hover {
 
   .focus-grid,
   .projects-grid,
-  .skills-grid {
+  .skills-grid,
+  .showcase-grid {
     grid-template-columns: 1fr;
   }
 

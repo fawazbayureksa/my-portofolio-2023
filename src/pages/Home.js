@@ -1,12 +1,19 @@
 import React, { useState } from 'react';
 import Template from '../components/Template';
-import { projects, skill } from './helpers/constant';
+import {
+  projects,
+  skill,
+  nodePackages,
+  mediumArticles,
+  otherHighlights,
+} from './helpers/constant';
 import myPict from '../assets/pict_02_26_opt.jpg';
 import webMobileIcon from '../assets/icon/web_mobile.png';
 import backendIcon from '../assets/icon/backend.png';
 // import cloudIcon from '../assets/icon/cloud.png';
 import enterpriseIcon from '../assets/icon/enterprise.png';
 import ProjectSection from '../components/ProjectSection';
+import ShowcaseSection from '../components/ShowcaseSection';
 import SkillSection from '../components/SkillSection';
 
 const FOCUS_PRINCIPLES = [
@@ -239,6 +246,12 @@ const Home = () => {
       </section>
 
       <ProjectSection projects={projects} />
+
+      <ShowcaseSection
+        packages={nodePackages}
+        articles={mediumArticles}
+        highlights={otherHighlights}
+      />
 
       <section className="retro-section" id="about">
         <div className="retro-container">
